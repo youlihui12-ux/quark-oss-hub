@@ -1,0 +1,61 @@
+# ==============================================================================
+# 高转化 SEO 专题榜单合集（抢占“平替/推荐/大全/全家桶”类高搜索量词）
+# ==============================================================================
+collections:
+  - slug: "ai-local-suite"
+    title: "2026 本地开源 AI 工具全家桶推荐：DeepSeek 桌面端 + 离线生图 + 本地大模型"
+    short_title: "本地开源 AI 全家桶"
+    badge: "AI 部署热门专题"
+    summary: "精选 2026 年最值得部署的免费开源本地 AI 客户端与引擎，覆盖 DeepSeek 多模型对话、离线 OCR 识字、AI 无损画质修复与本地大模型部署，附夸克/UC 双网盘原版镜像。"
+    category_pack: "ai-dev"
+    intro: "越来越多开发者和普通用户开始把 AI 工作流迁回本地：既省去昂贵的按月订阅费，又能保护隐私文档不上传云端。本专题汇总了 GitHub 上口碑最稳的开源 AI 效率神器，全部支持 Windows / macOS 并提供双网盘高速镜像。"
+    tool_slugs:
+      - "cherry-studio"
+      - "ollama"
+      - "comfyui"
+      - "umi-ocr"
+      - "upscayl"
+
+  - slug: "free-office-alternatives"
+    title: "告别会员弹窗！2026 免费开源办公软件平替大全（Office/传输/笔记/启动器）"
+    short_title: "免费开源办公平替"
+    badge: "打工人省钱专题"
+    summary: "彻底替代收费弹窗办公软件：精选 ONLYOFFICE、LocalSend、思源笔记、Umi-OCR、Flow Launcher 等 GitHub 高星开源办公神器，全部免费无广告。"
+    category_pack: "efficiency"
+    intro: "日常办公最烦的就是打开软件先看开屏广告，导出 PDF 或传输原图还要开会员。下面这组开源免费软件覆盖了文档编辑、局域网互传、知识库笔记、离线 OCR 和极速检索五大高频场景，一套配齐直接省下一年几百元会员费。"
+    tool_slugs:
+      - "localsend"
+      - "siyuan-note"
+      - "onlyoffice"
+      - "flow-launcher"
+      - "umi-ocr"
+
+  - slug: "video-audio-tools"
+    title: "2026 免费无水印录屏、无损视频剪辑与音频处理开源神器合集"
+    short_title: "影音剪辑录屏神器"
+    badge: "自媒体创作专题"
+    summary: "自媒体与剪辑师必备的开源免费影音工具包：涵盖 LosslessCut 无损秒剪、OBS 高清录屏、HandBrake 压制、Upscayl AI 放大与 ShareX 截屏。"
+    category_pack: "media"
+    intro: "不管是做教程录屏、粗剪大体积 4K 航拍素材，还是批量压缩转码与老图修复，其实都不需要破解版商业软件。这套开源影音工具全部永久免费、无导出水印，且支持 Windows / macOS。"
+    tool_slugs:
+      - "losslesscut"
+      - "obs-studio"
+      - "handbrake"
+      - "upscayl"
+      - "sharex"
+      - "audacity"
+
+  - slug: "pc-essentials"
+    title: "2026 新电脑装机必备免费开源软件清单（无广告、不捆绑、纯干货）"
+    short_title: "装机必备开源清单"
+    badge: "装机必收藏"
+    summary: "新买电脑或重装系统后装什么软件最干净？本清单精选 RustDesk 远程桌面、Motrix 高速下载、PeaZip 无广解压、Ventoy 启动盘与 LocalSend 互传。"
+    category_pack: "system"
+    intro: "刚重装完系统最怕误点山寨下载站装上一堆全家桶弹窗。这里整理了装机必装的系统级开源神器——从远控、下载、解压到启动 U 盘制作全覆盖，所有安装包均同步自 GitHub 官方原版。"
+    tool_slugs:
+      - "rustdesk"
+      - "motrix"
+      - "peazip"
+      - "ventoy"
+      - "eartrumpet"
+      - "localsend"

@@ -19,6 +19,7 @@ DIST_DIR = ROOT_DIR / "dist"
 
 CONFIG_PATH = ROOT_DIR / "config.yaml"
 QUARK_LINKS_PATH = DATA_DIR / "quark_links.yaml"
+COLLECTIONS_PATH = DATA_DIR / "collections.yaml"
 SEED_REPOS_PATH = DATA_DIR / "seed_repos.yaml"
 REGISTRY_PATH = DATA_DIR / "registry.json"
 PENDING_PACK_PATH = DATA_DIR / "pending_pack.md"

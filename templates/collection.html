@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block head_extra %}
+<script type="application/ld+json">{{ itemlist_ld_json | safe }}</script>
+{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="面包屑">
+  <a href="{{ base_path }}/">首页</a>
+  <span>/</span>
+  <span>精选专题</span>
+  <span>/</span>
+  <span>{{ collection.short_title }}</span>
+</nav>
+
+<section class="hero collection-hero">
+  <div class="hero-badge">{{ collection.badge }} · 共精选 {{ collection.count }} 款高星开源神器</div>
+  <h1>{{ collection.title }}</h1>
+  <p class="hero-sub">{{ collection.intro }}</p>
+  <div class="dl-actions">
+    <a href="#collection-download" class="btn btn-quark">一键打包转存本专题全套软件 ↓</a>
+  </div>
+</section>
+
+<section class="tool-grid">
+  {% for tool in collection.tools %}
+  <article class="tool-card">
+    <div class="card-top">
+      <span class="cat-badge">TOP {{ loop.index }} · {{ tool.category_name }}</span>
+      <span class="stars-badge">★ {{ "{:,}".format(tool.stars) }}</span>
+    </div>
+    <h2 class="card-title">
+      <a href="{{ base_path }}/tools/{{ tool.slug }}/">{{ tool.cn_name }}</a>
+    </h2>
+    <p class="card-subtitle">{{ tool.title }}</p>
+    <p class="card-summary">{{ tool.summary }}</p>
+    <div class="card-footer">
+      <div class="platform-list">
+        {% for p in tool.platforms[:3] %}
+        <span class="plat-tag">{{ p }}</span>
+        {% endfor %}
+      </div>
+      <a class="card-cta" href="{{ base_path }}/tools/{{ tool.slug }}/">详细教程与下载 →</a>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+<section id="collection-download" class="download-card" style="margin-top: 32px;">
+  <div class="download-header">
+    <div>
+      <span class="dl-tag">专题打包直存 · 双网盘永久免密</span>
+      <h2>{{ collection.pack.title }}</h2>
+    </div>
+    <span class="dl-verified">推荐手机扫码直存，不限速</span>
+  </div>
+  {% if collection.pack.note %}
+  <p class="dl-note">{{ collection.pack.note }}</p>
+  {% endif %}
+
+  <div class="mirror-grid">
+    {% for m in collection.pack.mirrors %}
+    <div class="mirror-row">
+      <a class="btn btn-{{ m.provider }}" href="{{ m.url }}" target="_blank" rel="noopener noreferrer nofollow">
+        {{ m.label }}
+      </a>
+      {% if m.command %}
+      <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="{{ m.command }}" data-label="已复制口令，打开手机网盘 App 自动转存">
+        复制手机口令
+      </button>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="qr-strip">
+    {% for m in collection.pack.mirrors %}
+    {% if m.qr_uri %}
+    <div class="qr-card">
+      <img src="{{ m.qr_uri }}" alt="{{ m.provider_short }}扫码秒存" width="108" height="108" />
+      <div class="qr-meta">
+        <strong>手机 {{ m.provider_short }} 扫码秒存</strong>
+        <span>微信/相机/App 扫一扫直达，下载不限速</span>
+      </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% if collection.pack.mirrors %}
+<div class="mobile-sticky-cta">
+  {% for m in collection.pack.mirrors[:2] %}
+  <a class="btn btn-{{ m.provider }} btn-sm" href="{{ m.url }}" target="_blank" rel="noopener noreferrer nofollow">
+    {{ m.provider_short }}一键秒存
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

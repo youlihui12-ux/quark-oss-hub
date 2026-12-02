@@ -44,6 +44,24 @@
 </section>
 {% endif %}
 
+{% if collections %}
+<section class="collections-strip">
+  <div class="strip-head">
+    <h2>🔥 热门装机与平替专题榜单</h2>
+    <span>按真实使用场景打包，一次转存更省心</span>
+  </div>
+  <div class="collection-cards">
+    {% for col in collections %}
+    <a class="col-mini-card" href="{{ base_path }}/collections/{{ col.slug }}/">
+      <span class="col-mini-badge">{{ col.badge }}</span>
+      <strong>{{ col.short_title }}</strong>
+      <p>{{ col.summary[:56] }}...</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 <section class="tool-grid" id="toolGrid">
   {% for tool in tools %}
   <article

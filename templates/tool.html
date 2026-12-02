@@ -96,6 +96,21 @@
 
       <p class="dl-tip">{{ global_notice }}</p>
 
+      <!-- 手机扫码直达区：引导桌面访客用手机夸克/UC App 扫码秒存，显著提升移动端体验与高单价转化 -->
+      <div class="qr-strip">
+        {% for m in tool.quark.mirrors %}
+        {% if m.qr_uri %}
+        <div class="qr-card">
+          <img src="{{ m.qr_uri }}" alt="{{ m.provider_short }}扫码秒存" width="104" height="104" />
+          <div class="qr-meta">
+            <strong>手机 {{ m.provider_short }} 扫码直达</strong>
+            <span>手机 App 扫码一键转存，大文件高速不限速</span>
+          </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+
       <div class="official-row">
         <span>透明开源核验：</span>
         <a href="{{ tool.release_url }}" target="_blank" rel="noopener noreferrer">GitHub 官方 Release 页面 ↗</a>
@@ -196,4 +211,14 @@
     {% endif %}
   </aside>
 </article>
+
+{% if tool.quark.mirrors %}
+<div class="mobile-sticky-cta">
+  {% for m in tool.quark.mirrors[:2] %}
+  <a class="btn btn-{{ m.provider }} btn-sm" href="{{ m.url }}" target="_blank" rel="noopener noreferrer nofollow">
+    {{ m.provider_short }}高速转存
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
 {% endblock %}

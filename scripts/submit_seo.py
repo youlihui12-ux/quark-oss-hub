@@ -13,13 +13,16 @@ from dotenv import load_dotenv
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import CONTENT_DIR, load_config
+from common import COLLECTIONS_PATH, CONTENT_DIR, load_config, load_yaml
 
 
 def collect_all_site_urls() -> list[str]:
     config = load_config()
     base_url = config.get("site", {}).get("base_url", "").rstrip("/")
     urls = [f"{base_url}/"]
+    col_cfg = load_yaml(COLLECTIONS_PATH)
+    for col in col_cfg.get("collections", []):
+        urls.append(f"{base_url}/collections/{col['slug']}/")
     for cat in config.get("categories", []):
         urls.append(f"{base_url}/category/{cat['slug']}/")
     if CONTENT_DIR.exists():

@@ -1,4 +1,4 @@
-"""Static SEO site generator: compiles content/tools/*.md + multi-netdisk quark_links.yaml into dist/."""
+"""Static SEO site generator: compiles content/tools/*.md, collections, mobile QR cards, and promo kits."""
 
 from __future__ import annotations
 
@@ -11,11 +11,13 @@ from typing import Any
 from urllib.parse import urlparse
 
 import markdown
+import segno
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from common import (
+    COLLECTIONS_PATH,
     CONTENT_DIR,
     DIST_DIR,
     PENDING_PACK_PATH,
@@ -23,6 +25,7 @@ from common import (
     TEMPLATES_DIR,
     load_config,
     load_quark_links,
+    load_yaml,
     now_cn_date,
     now_cn_iso,
     parse_frontmatter,
@@ -30,38 +33,53 @@ from common import (
 from generate_promo_kit import generate_promo_kit
 
 
+def _qr_data_uri(url: str) -> str:
+    """Render a crisp inline SVG data URI QR code for mobile App conversion (3x-10x higher payout)."""
+    if not url or "REPLACE_" in url:
+        return ""
+    qr = segno.make(url, error="m")
+    return qr.svg_data_uri(scale=4, border=2, dark="#0f172a", light="#ffffff")
+
+
 def _normalize_mirrors(entry: dict[str, Any]) -> list[dict[str, str]]:
-    """Support both new multi-netdisk `mirrors` list and legacy single `quark_url` format."""
     mirrors = []
     if entry.get("mirrors"):
         for m in entry["mirrors"]:
             url = str(m.get("url") or "").strip()
             if not url:
                 continue
+            provider = str(m.get("provider") or "quark").lower()
+            provider_short = {"quark": "夸克 App", "uc": "UC 网盘", "xunlei": "迅雷网盘"}.get(
+                provider, "网盘 App"
+            )
             mirrors.append(
                 {
-                    "provider": str(m.get("provider") or "quark").lower(),
+                    "provider": provider,
+                    "provider_short": provider_short,
                     "label": str(m.get("label") or "高速网盘转存"),
                     "url": url,
                     "command": str(m.get("command") or "").strip(),
                     "extract_code": str(m.get("extract_code") or "").strip(),
+                    "qr_uri": _qr_data_uri(url),
                 }
             )
     elif entry.get("quark_url"):
+        url = str(entry["quark_url"]).strip()
         mirrors.append(
             {
                 "provider": "quark",
+                "provider_short": "夸克 App",
                 "label": "夸克网盘高速转存",
-                "url": str(entry["quark_url"]).strip(),
+                "url": url,
                 "command": str(entry.get("quark_command") or "").strip(),
                 "extract_code": str(entry.get("extract_code") or "").strip(),
+                "qr_uri": _qr_data_uri(url),
             }
         )
     return mirrors
 
 
 def _resolve_quark_entry(tool: dict[str, Any], quark_cfg: dict[str, Any]) -> dict[str, Any]:
-    """Resolve per-tool multi-netdisk links first; fallback seamlessly to category master pack."""
     slug = tool["slug"]
     cat = tool.get("category", "efficiency")
     tool_map = quark_cfg.get("tools") or {}
@@ -82,6 +100,13 @@ def _resolve_quark_entry(tool: dict[str, Any], quark_cfg: dict[str, Any]) -> dic
     fallback["mode"] = "pack"
     fallback["is_placeholder"] = (not mirrors) or any("REPLACE_" in m["url"] for m in mirrors)
     return fallback
+
+
+def _resolve_category_pack(cat_slug: str, quark_cfg: dict[str, Any]) -> dict[str, Any]:
+    cat_packs = quark_cfg.get("category_packs") or {}
+    raw = dict(cat_packs.get(cat_slug) or next(iter(cat_packs.values()), {}))
+    raw["mirrors"] = _normalize_mirrors(raw)
+    return raw
 
 
 def _resolve_mega_bundle(quark_cfg: dict[str, Any]) -> dict[str, Any]:
@@ -143,16 +168,35 @@ def _load_tools(config: dict[str, Any], quark_cfg: dict[str, Any]) -> list[dict[
     return tools
 
 
+def _load_collections(tools: list[dict[str, Any]], quark_cfg: dict[str, Any]) -> list[dict[str, Any]]:
+    raw_cfg = load_yaml(COLLECTIONS_PATH)
+    tools_by_slug = {t["slug"]: t for t in tools}
+    collections: list[dict[str, Any]] = []
+    for item in raw_cfg.get("collections", []):
+        matched = [tools_by_slug[s] for s in item.get("tool_slugs", []) if s in tools_by_slug]
+        if not matched:
+            matched = [t for t in tools if t["category"] == item.get("category_pack")][:4]
+        pack = _resolve_category_pack(item.get("category_pack", "efficiency"), quark_cfg)
+        collections.append(
+            {
+                **item,
+                "tools": matched,
+                "pack": pack,
+                "count": len(matched),
+                "url_path": f"/collections/{item['slug']}/",
+            }
+        )
+    return collections
+
+
 def _write_pending_pack_report(tools: list[dict[str, Any]]) -> None:
-    """Generate data/pending_pack.md listing tools needing real netdisk links + promo kit paths."""
     lines = [
         "# 待配置多网盘链接与公域推广清单",
         "",
         f"最后更新：{now_cn_iso()}",
         "",
-        "以下软件当前仍包含示例占位符（`REPLACE_`）或仅使用分类总包兜底。",
-        "1. 建议先在 `data/quark_links.yaml` 填好 `mega_bundle` 与 4 个 `category_packs` 的真实任推邦链接（夸克/迅雷/UC），即可实现全站 100% 计费；",
-        "2. 每天挑 1 篇配套的 `data/promo_kits/{slug}.md` 复制发到小红书/知乎/闲鱼，可在 SEO 冷启动期立刻拿到当日转化！",
+        "全站已接入【夸克 + UC】双网盘永久链接并支持手机扫码秒存（拉高移动端高单价拉新率）。",
+        "每天挑 1 篇配套的 `data/promo_kits/{slug}.md` 搭配 `data/xhs_cards/index.html` 导出的 3:4 卡片图发到小红书/知乎/闲鱼，即可持续拉升日流量！",
         "",
         "| 软件名称 | Slug | 分类 | Stars | 链接状态 | 配套公域文案 | 官方 Release |",
         "| :--- | :--- | :--- | :---: | :--- | :--- | :--- |",
@@ -162,7 +206,7 @@ def _write_pending_pack_report(tools: list[dict[str, Any]]) -> None:
         if q["is_placeholder"]:
             status = "待替换真实网盘链接"
         elif q["mode"] == "pack":
-            status = "分类总包计费中"
+            status = "双网盘分类总包计费中"
         else:
             status = "单品多网盘计费中"
         lines.append(
@@ -177,12 +221,15 @@ def _write_sitemap_robots_feed(
     config: dict[str, Any],
     tools: list[dict[str, Any]],
     categories: list[dict[str, Any]],
+    collections: list[dict[str, Any]],
 ) -> None:
     site = config.get("site", {})
     base_url = site.get("base_url", "").rstrip("/")
     today = now_cn_date()
 
     urls = [(f"{base_url}/", today, "daily", "1.0")]
+    for col in collections:
+        urls.append((f"{base_url}/collections/{col['slug']}/", today, "weekly", "0.95"))
     for cat in categories:
         urls.append((f"{base_url}/category/{cat['slug']}/", today, "daily", "0.8"))
     for t in tools:
@@ -224,7 +271,7 @@ def _write_sitemap_robots_feed(
         f"      <description>{_xml_esc(t['summary'])}</description>\n"
         f"      <pubDate>{t['published_at']}</pubDate>\n"
         f"    </item>"
-        for t in tools[:20]
+        for t in tools[:25]
     )
     rss_xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -257,10 +304,18 @@ def build_all() -> None:
     base_path = parsed.path.rstrip("/") if parsed.path and parsed.path != "/" else ""
 
     tools = _load_tools(config, quark_cfg)
+    collections = _load_collections(tools, quark_cfg)
 
-    # Generate ready-to-paste public traffic promo kits for all tools
     for t in tools:
         generate_promo_kit(t, site, wechat)
+
+    # Also build private local Xiaohongshu 3:4 visual card studio if present
+    try:
+        from generate_xhs_cards import build_xhs_studio
+
+        build_xhs_studio(tools, collections, site, wechat)
+    except Exception as exc:
+        print(f"[warn] XHS card studio skipped: {exc}")
 
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
@@ -284,6 +339,7 @@ def build_all() -> None:
         "base_url": base_url,
         "base_path": base_path,
         "categories": cat_cards,
+        "collections": collections,
         "wechat": wechat,
         "mega_bundle": mega_bundle,
         "global_notice": quark_cfg.get("global_notice", ""),
@@ -316,7 +372,38 @@ def build_all() -> None:
         )
         (out_dir / "index.html").write_text(html, encoding="utf-8")
 
-    # 3. Individual tool pages
+    # 3. High-intent SEO Collection Hub pages (/collections/<slug>/)
+    col_tmpl = env.get_template("collection.html")
+    for col in collections:
+        itemlist_ld = {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": col["title"],
+            "description": col["summary"],
+            "numberOfItems": len(col["tools"]),
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": idx + 1,
+                    "name": t["cn_name"],
+                    "url": f"{base_url}/tools/{t['slug']}/",
+                }
+                for idx, t in enumerate(col["tools"])
+            ],
+        }
+        out_dir = DIST_DIR / "collections" / col["slug"]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        html = col_tmpl.render(
+            **shared_ctx,
+            collection=col,
+            itemlist_ld_json=json.dumps(itemlist_ld, ensure_ascii=False),
+            page_title=f"{col['title']} - {site.get('name')}",
+            page_description=col["summary"],
+            canonical_url=f"{base_url}/collections/{col['slug']}/",
+        )
+        (out_dir / "index.html").write_text(html, encoding="utf-8")
+
+    # 4. Individual tool pages
     tool_tmpl = env.get_template("tool.html")
     for tool in tools:
         related = [
@@ -366,7 +453,7 @@ def build_all() -> None:
         )
         (out_dir / "index.html").write_text(html, encoding="utf-8")
 
-    # 4. Client-side search index
+    # 5. Client-side search index
     search_index = [
         {
             "slug": t["slug"],
@@ -386,12 +473,12 @@ def build_all() -> None:
         json.dumps(search_index, ensure_ascii=False), encoding="utf-8"
     )
 
-    _write_sitemap_robots_feed(config, tools, categories)
+    _write_sitemap_robots_feed(config, tools, categories, collections)
     _write_pending_pack_report(tools)
 
     print(
-        f"[build] Generated {len(tools)} tool page(s), {len(categories)} category page(s), "
-        f"and {len(tools)} social promo kit(s) in {DIST_DIR}"
+        f"[build] Generated {len(tools)} tool page(s), {len(collections)} collection hub(s), "
+        f"{len(categories)} category page(s), and {len(tools)} social promo kit(s) in {DIST_DIR}"
     )
 
 
