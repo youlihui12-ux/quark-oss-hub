@@ -1,0 +1,37 @@
+{
+  "published": {
+    "localsend": {
+      "repo": "localsend/localsend",
+      "cn_name": "LocalSend",
+      "category": "efficiency",
+      "published_at": "2026-12-02",
+      "latest_version": "v1.17.0",
+      "release_url": "https://github.com/localsend/localsend/releases"
+    },
+    "umi-ocr": {
+      "repo": "hiroi-sora/Umi-OCR",
+      "cn_name": "Umi-OCR",
+      "category": "media",
+      "published_at": "2026-12-02",
+      "latest_version": "v2.1.5",
+      "release_url": "https://github.com/hiroi-sora/Umi-OCR/releases"
+    },
+    "rustdesk": {
+      "repo": "rustdesk/rustdesk",
+      "cn_name": "RustDesk",
+      "category": "system",
+      "published_at": "2026-12-02",
+      "latest_version": "v1.3.8",
+      "release_url": "https://github.com/rustdesk/rustdesk/releases"
+    },
+    "losslesscut": {
+      "repo": "mifi/lossless-cut",
+      "cn_name": "LosslessCut",
+      "category": "media",
+      "published_at": "2026-12-02",
+      "latest_version": "v3.64.0",
+      "release_url": "https://github.com/mifi/lossless-cut/releases"
+    }
+  },
+  "last_run": "2026-12-02T14:00:00+08:00"
+}

@@ -1,0 +1,38 @@
+site:
+  name: "开源神器库"
+  tagline: "每日精选免费开源的 Windows / Mac 实用效率软件与国内高速镜像"
+  description: "专注发掘 GitHub 高星开源免费软件、装机必备效率工具、离线无广告神器，提供详尽中文安装使用教程、官方开源直链及夸克网盘国内高速下载备份。"
+  # 上线后如需切换自定义域名（如 Cloudflare Pages），改这里并 push 即可自动生效：
+  base_url: "https://youlihui12-ux.github.io/quark-oss-hub"
+  language: "zh-CN"
+  author: "开源神器库编辑部"
+  icp: "" # 国内备案号（如部署在 Cloudflare Pages / GitHub Pages 可留空）
+
+# 微信公众号自动回复承接配置（选填：把公域流量沉淀到私域，提高二次复购/拉新）
+wechat:
+  enabled: true
+  account_name: "开源效率研究所"
+  keyword_prefix: "工具"
+  tip: "关注公众号回复软件名称，自动获取最新绿色免安装版与防失效备用链接"
+  qr_image: "" # 可填写相对路径如 /assets/wechat-qr.png，留空则显示纯文字指引
+
+# 每日自动化生成参数
+pipeline:
+  daily_limit: 2 # 每天新增文章数（SEO 建议 1~3 篇/天，保持自然更新节奏，避免被判定站群）
+  min_stars: 1500 # 自动发现的 GitHub 开源工具最低 Star 数
+  max_repo_age_days: 730 # 最近两年内仍活跃维护的项目
+
+# 站点分类定义（slug 需与 data/quark_links.yaml 中 category_packs 对应）
+categories:
+  - slug: "efficiency"
+    name: "效率办公"
+    description: "跨设备传输、笔记知识库、剪贴板、文件搜索等日常提效神器"
+  - slug: "media"
+    name: "影音与图像"
+    description: "开源无损剪辑、OCR 文字识别、录屏截图、格式转换与播放器"
+  - slug: "system"
+    name: "系统与下载"
+    description: "高速下载器、远程桌面、系统清理、装机必备实用工具"
+  - slug: "ai-dev"
+    name: "AI 与极客工具"
+    description: "本地开源大模型客户端、AI 辅助软件、终端与开发效率工具"

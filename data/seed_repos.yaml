@@ -1,0 +1,87 @@
+# ==============================================================================
+# 精选开源软件种子库（优先从这里按天消费生成高质量教程；消费完后自动转入 GitHub 发现模式）
+# 全部为合法开源、高搜索量、终端用户可直接下载使用的桌面/效率软件
+# ==============================================================================
+repos:
+  - repo: "localsend/localsend"
+    slug: "localsend"
+    category: "efficiency"
+    cn_name: "LocalSend"
+    keywords: ["局域网文件传输", "跨平台隔空投送", "开源免费传文件"]
+
+  - repo: "hiroi-sora/Umi-OCR"
+    slug: "umi-ocr"
+    category: "media"
+    cn_name: "Umi-OCR"
+    keywords: ["离线免费OCR", "批量图片转文字", "PDF文字提取神器"]
+
+  - repo: "rustdesk/rustdesk"
+    slug: "rustdesk"
+    category: "system"
+    cn_name: "RustDesk"
+    keywords: ["开源免费远程桌面", "ToDesk平替", "向日葵替代软件"]
+
+  - repo: "mifi/lossless-cut"
+    slug: "losslesscut"
+    category: "media"
+    cn_name: "LosslessCut"
+    keywords: ["无损视频剪辑", "视频极速分割合并", "开源剪辑工具"]
+
+  - repo: "agalwood/Motrix"
+    slug: "motrix"
+    category: "system"
+    cn_name: "Motrix"
+    keywords: ["开源免费下载器", "迅雷平替", "磁力BT高速下载"]
+
+  - repo: "CherryHQ/cherry-studio"
+    slug: "cherry-studio"
+    category: "ai-dev"
+    cn_name: "Cherry Studio"
+    keywords: ["开源AI桌面客户端", "DeepSeek本地接入", "多模型AI助手"]
+
+  - repo: "siyuan-note/siyuan"
+    slug: "siyuan-note"
+    category: "efficiency"
+    cn_name: "思源笔记"
+    keywords: ["本地离线双链笔记", "Notion开源平替", "个人知识库软件"]
+
+  - repo: "obsproject/obs-studio"
+    slug: "obs-studio"
+    category: "media"
+    cn_name: "OBS Studio"
+    keywords: ["免费开源录屏软件", "高清无水印录屏", "直播推流神器"]
+
+  - repo: "peazip/PeaZip"
+    slug: "peazip"
+    category: "system"
+    cn_name: "PeaZip"
+    keywords: ["无广告开源解压缩软件", "WinRAR免费替代", "支持7z加密压缩"]
+
+  - repo: "File-New-Project/EarTrumpet"
+    slug: "eartrumpet"
+    category: "system"
+    cn_name: "EarTrumpet"
+    keywords: ["Windows独立音量控制", "免费开源系统增强工具"]
+
+  - repo: "Flow-Launcher/Flow.Launcher"
+    slug: "flow-launcher"
+    category: "efficiency"
+    cn_name: "Flow Launcher"
+    keywords: ["Windows快速启动神器", "Alfred平替", "开源文件极速搜索"]
+
+  - repo: "HandBrake/HandBrake"
+    slug: "handbrake"
+    category: "media"
+    cn_name: "HandBrake"
+    keywords: ["开源视频压缩转码", "免费格式转换器", "视频体积无损缩小"]
+
+# 当种子库全部发布完毕后，自动按以下 GitHub 搜索主题每日发掘新工具
+discovery_queries:
+  - query: "topic:desktop-app stars:>2000 archived:false"
+    category: "efficiency"
+  - query: "topic:video-editor OR topic:ocr OR topic:screenshot stars:>2000 archived:false"
+    category: "media"
+  - query: "topic:downloader OR topic:file-manager OR topic:remote-desktop stars:>2000 archived:false"
+    category: "system"
+  - query: "topic:llm-client OR topic:ai-assistant desktop stars:>2500 archived:false"
+    category: "ai-dev"

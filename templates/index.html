@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-badge">每日自动追踪 GitHub 高星开源工具 · 100% 免费无广告</div>
+  <h1>{{ site.name }}</h1>
+  <p class="hero-sub">{{ site.tagline }}</p>
+
+  <div class="search-box">
+    <input
+      id="toolSearchInput"
+      type="search"
+      placeholder="搜索工具名、功能或场景，如：局域网传输、OCR、远程桌面、视频剪辑..."
+      autocomplete="off"
+    />
+    <span class="search-hint" id="searchCount">共 {{ total_tools }} 款</span>
+  </div>
+
+  <div class="cat-pills">
+    <a class="pill active" href="{{ base_path }}/">全部 ({{ total_tools }})</a>
+    {% for cat in categories %}
+    <a class="pill" href="{{ base_path }}/category/{{ cat.slug }}/">{{ cat.name }} ({{ cat.count }})</a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="tool-grid" id="toolGrid">
+  {% for tool in tools %}
+  <article
+    class="tool-card"
+    data-search="{{ (tool.cn_name ~ ' ' ~ tool.title ~ ' ' ~ tool.summary ~ ' ' ~ (tool.tags | join(' ')) ~ ' ' ~ tool.category_name) | lower }}"
+  >
+    <div class="card-top">
+      <span class="cat-badge">{{ tool.category_name }}</span>
+      <span class="stars-badge">★ {{ "{:,}".format(tool.stars) }}</span>
+    </div>
+    <h2 class="card-title">
+      <a href="{{ base_path }}/tools/{{ tool.slug }}/">{{ tool.cn_name }}</a>
+    </h2>
+    <p class="card-subtitle">{{ tool.title }}</p>
+    <p class="card-summary">{{ tool.summary }}</p>
+    <div class="card-footer">
+      <div class="platform-list">
+        {% for p in tool.platforms[:3] %}
+        <span class="plat-tag">{{ p }}</span>
+        {% endfor %}
+      </div>
+      <a class="card-cta" href="{{ base_path }}/tools/{{ tool.slug }}/">教程与下载 →</a>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+<div id="emptyState" class="empty-state" hidden>
+  没有找到匹配的开源工具，换个关键词试试吧。
+</div>
+{% endblock %}

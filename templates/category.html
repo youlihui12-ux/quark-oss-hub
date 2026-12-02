@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="面包屑">
+  <a href="{{ base_path }}/">首页</a>
+  <span>/</span>
+  <span>{{ current_category.name }}</span>
+</nav>
+
+<section class="cat-header">
+  <h1>{{ current_category.name }} · 开源免费软件合集</h1>
+  <p>{{ current_category.description }}</p>
+</section>
+
+<section class="tool-grid">
+  {% for tool in tools %}
+  <article class="tool-card">
+    <div class="card-top">
+      <span class="cat-badge">{{ tool.category_name }}</span>
+      <span class="stars-badge">★ {{ "{:,}".format(tool.stars) }}</span>
+    </div>
+    <h2 class="card-title">
+      <a href="{{ base_path }}/tools/{{ tool.slug }}/">{{ tool.cn_name }}</a>
+    </h2>
+    <p class="card-subtitle">{{ tool.title }}</p>
+    <p class="card-summary">{{ tool.summary }}</p>
+    <div class="card-footer">
+      <div class="platform-list">
+        {% for p in tool.platforms[:3] %}
+        <span class="plat-tag">{{ p }}</span>
+        {% endfor %}
+      </div>
+      <a class="card-cta" href="{{ base_path }}/tools/{{ tool.slug }}/">教程与下载 →</a>
+    </div>
+  </article>
+  {% else %}
+  <div class="empty-state">该分类暂未收录工具，每日自动流水线将持续更新。</div>
+  {% endfor %}
+</section>
+{% endblock %}

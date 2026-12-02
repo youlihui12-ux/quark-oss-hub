@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block head_extra %}
+<script type="application/ld+json">{{ software_ld_json | safe }}</script>
+{% if faq_ld_json %}
+<script type="application/ld+json">{{ faq_ld_json | safe }}</script>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="面包屑">
+  <a href="{{ base_path }}/">首页</a>
+  <span>/</span>
+  <a href="{{ base_path }}/category/{{ tool.category }}/">{{ tool.category_name }}</a>
+  <span>/</span>
+  <span>{{ tool.cn_name }}</span>
+</nav>
+
+<article class="article-layout">
+  <div class="article-main">
+    <header class="article-header">
+      <div class="meta-badges">
+        <span class="cat-badge">{{ tool.category_name }}</span>
+        <span class="stars-badge">GitHub ★ {{ "{:,}".format(tool.stars) }}</span>
+        <span class="license-badge">{{ tool.license }}</span>
+        <span class="version-badge">{{ tool.latest_version }}</span>
+      </div>
+      <h1>{{ tool.title }}</h1>
+      <p class="article-lead">{{ tool.summary }}</p>
+      <div class="meta-row">
+        <span>支持系统：{{ tool.platforms | join(" / ") }}</span>
+        <span>·</span>
+        <span>更新日期：{{ tool.updated_at }}</span>
+      </div>
+    </header>
+
+    <!-- 顶部快速直达锚点 -->
+    <div class="quick-jump">
+      <span>不想等 GitHub 龟速下载？</span>
+      <a href="#download-box" class="btn btn-primary btn-sm">直达国内夸克高速镜像 ↓</a>
+    </div>
+
+    <!-- 正文内容 -->
+    <div class="prose">
+      {{ tool.html_body | safe }}
+    </div>
+
+    <!-- 核心变现：夸克网盘国内高速镜像卡片 + 官方直链 -->
+    <section id="download-box" class="download-card">
+      <div class="download-header">
+        <div>
+          <span class="dl-tag">
+            {% if tool.quark.mode == 'single' %}单品高速镜像{% else %}分类合集高速镜像{% endif %}
+          </span>
+          <h2>{{ tool.quark.title | default(tool.cn_name ~ " 安装包高速下载") }}</h2>
+        </div>
+        <span class="dl-verified">官方原版校验 · 免费开源</span>
+      </div>
+
+      {% if tool.quark.note %}
+      <p class="dl-note">{{ tool.quark.note }}</p>
+      {% endif %}
+
+      <div class="dl-actions">
+        <a
+          class="btn btn-quark"
+          href="{{ tool.quark.quark_url }}"
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+        >
+          打开夸克网盘高速转存
+        </a>
+
+        {% if tool.quark.quark_command %}
+        <button
+          type="button"
+          class="btn btn-outline copy-btn"
+          data-copy="{{ tool.quark.quark_command }}"
+          data-label="夸克口令已复制，打开手机夸克 App 即可自动弹窗转存"
+        >
+          一键复制夸克口令
+        </button>
+        {% endif %}
+
+        {% if tool.quark.extract_code %}
+        <button
+          type="button"
+          class="btn btn-outline copy-btn"
+          data-copy="{{ tool.quark.extract_code }}"
+          data-label="提取码已复制：{{ tool.quark.extract_code }}"
+        >
+          提取码：{{ tool.quark.extract_code }}（点此复制）
+        </button>
+        {% endif %}
+      </div>
+
+      <p class="dl-tip">{{ global_notice }}</p>
+
+      <div class="official-row">
+        <span>透明开源核验：</span>
+        <a href="{{ tool.release_url }}" target="_blank" rel="noopener noreferrer">GitHub 官方 Release 页面 ↗</a>
+        <span>·</span>
+        <a href="{{ tool.repo_url }}" target="_blank" rel="noopener noreferrer">开源项目源码仓库 ↗</a>
+      </div>
+    </section>
+
+    <!-- 微信公众号自动回复承接模块 -->
+    {% if wechat.enabled %}
+    <section class="wechat-card">
+      <div class="wechat-info">
+        <span class="wechat-badge">防失效备用通道</span>
+        <h3>关注公众号「{{ wechat.account_name }}」自动领新版</h3>
+        <p>{{ wechat.tip }}</p>
+      </div>
+      <button
+        type="button"
+        class="btn btn-secondary copy-btn"
+        data-copy="{{ tool.cn_name }}"
+        data-label="已复制关键词「{{ tool.cn_name }}」，去微信搜公众号发送即可"
+      >
+        复制回复关键词：{{ tool.cn_name }}
+      </button>
+    </section>
+    {% endif %}
+
+    <!-- FAQ 区域（配合 JSON-LD 增强 SEO 富摘要展示） -->
+    {% if tool.faq %}
+    <section class="faq-section">
+      <h2>常见问题（FAQ）</h2>
+      <div class="faq-list">
+        {% for item in tool.faq %}
+        <details class="faq-item" {% if loop.first %}open{% endif %}>
+          <summary>{{ item.q }}</summary>
+          <p>{{ item.a }}</p>
+        </details>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- 标签 -->
+    {% if tool.tags %}
+    <div class="tag-row">
+      {% for tag in tool.tags %}
+      <span class="tag-chip"># {{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- 侧边栏：软件档案 + 相关推荐（内链权重传递） -->
+  <aside class="article-sidebar">
+    <div class="side-card">
+      <h3>软件信息档案</h3>
+      <dl class="info-list">
+        <div><dt>软件名称</dt><dd>{{ tool.cn_name }}</dd></div>
+        <div><dt>开源仓库</dt><dd><a href="{{ tool.repo_url }}" target="_blank" rel="noopener noreferrer">{{ tool.repo }}</a></dd></div>
+        <div><dt>最新版本</dt><dd>{{ tool.latest_version }}</dd></div>
+        <div><dt>开源协议</dt><dd>{{ tool.license }}</dd></div>
+        <div><dt>支持系统</dt><dd>{{ tool.platforms | join(", ") }}</dd></div>
+        <div><dt>GitHub Star</dt><dd>{{ "{:,}".format(tool.stars) }}</dd></div>
+      </dl>
+      <a href="#download-box" class="btn btn-primary btn-block">获取安装包</a>
+    </div>
+
+    {% if related_tools %}
+    <div class="side-card">
+      <h3>同类开源神器推荐</h3>
+      <ul class="related-list">
+        {% for rel in related_tools %}
+        <li>
+          <a href="{{ base_path }}/tools/{{ rel.slug }}/">
+            <strong>{{ rel.cn_name }}</strong>
+            <span>{{ rel.category_name }} · ★ {{ "{:,}".format(rel.stars) }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </aside>
+</article>
+{% endblock %}
