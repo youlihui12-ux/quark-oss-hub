@@ -1,76 +1,186 @@
 # ==============================================================================
-# 任推邦 / 夸克网盘推广链接统一管理表（核心变现配置文件）
+# 任推邦多网盘推广链接统一管理表（最大收益版：夸克 + 迅雷 + UC 三通道并列）
 # ==============================================================================
-# 使用逻辑：
-# 1. 当某款软件在 tools 下配置了专属夸克链接时，文章优先展示【单品直达高速镜像】。
-# 2. 当新抓取的开源软件尚未单独打包上传时，自动兜底展示对应分类的【分类总包夸克合集】，
-#    同时保留 GitHub 官方 Release 直链，保证零断层变现与站点公信力。
-# 3. 每次更新此文件并 git push 后，GitHub Actions 会在 ~20 秒内自动更新全站链接！
+# 收益最大化机制：
+# 1. 多网盘叠加：同一访客可能已是夸克老用户，但未装迅雷/UC，三通道并列直接拉高新客拉新命中率。
+# 2. 会员 CPS 撬动：mega_bundle 为「全站大体积开源装机/AI整合包」，最容易触发用户开网盘会员（~30%分成）。
+# 3. 任何未单独配单品链接的新工具，自动兜底使用对应分类的 category_packs 链接；
+#    只需把下面所有 REPLACE_* 替换成你在任推邦申请的真实推广链接并 push，全站 20 秒内自动计费！
 # ==============================================================================
 
-global_notice: "提示：通过下方夸克网盘链接转存后，使用手机/电脑端夸克 App 即可高速下载，防 GitHub 国内访问超时。"
+global_notice: "提示：若某个网盘已注册过或限速，可任选下方【夸克 / 迅雷 / UC】任意高速镜像转存下载，全部同步自 GitHub 官方原版。"
 
-# 分类总包兜底链接（强烈建议先在夸克网盘建好这 4 个合集文件夹，通过任推邦生成推广链接后填在这里）
+# 全站置底「大体积合集包」CPS 会员分成转化位（核心高客单变现区）
+mega_bundle:
+  enabled: true
+  badge: "装机必备 · 20GB+ 离线大合集"
+  title: "2026 全站开源免费神器 + 本地 AI 离线整合总包（Win / Mac 全套）"
+  description: "一次性打包全站 30+ 款高星开源无广告效率工具、离线 OCR、AI 无损放大、开源 Office、无损视频剪辑与中文图文教程，省去逐个找包的麻烦。"
+  mirrors:
+    - provider: "quark"
+      label: "夸克网盘高速总包（推荐）"
+      url: "https://pan.quark.cn/s/REPLACE_MEGA_QUARK"
+      command: "/~REPLACE_MEGA_QUARK~:/"
+      extract_code: ""
+    - provider: "xunlei"
+      label: "迅雷网盘大文件高速总包"
+      url: "https://pan.xunlei.com/s/REPLACE_MEGA_XUNLEI"
+      command: ""
+      extract_code: ""
+    - provider: "uc"
+      label: "UC 网盘备用总包"
+      url: "https://drive.uc.cn/s/REPLACE_MEGA_UC"
+      command: ""
+      extract_code: ""
+
+# 分类总包兜底链接（按分类支持夸克/迅雷/UC 多通道，任填 1~3 个，留空则自动隐藏对应按钮）
 category_packs:
   efficiency:
     title: "【效率办公】开源免费神器合集总包（持续更新）"
-    quark_url: "https://pan.quark.cn/s/REPLACE_EFFICIENCY_PACK"
-    extract_code: ""
-    quark_command: "/~REPLACE_EFFICIENCY~:/"
-    note: "内含 LocalSend、思源笔记、Snipaste 等 20+ 款开源免费效率软件 Windows/Mac 安装包"
+    note: "内含 LocalSend、思源笔记、Flow Launcher、ONLYOFFICE 等开源免费效率软件 Win/Mac 安装包"
+    mirrors:
+      - provider: "quark"
+        label: "夸克网盘高速转存（推荐）"
+        url: "https://pan.quark.cn/s/REPLACE_EFFICIENCY_QUARK"
+        command: "/~REPLACE_EFFICIENCY~:/"
+        extract_code: ""
+      - provider: "xunlei"
+        label: "迅雷网盘高速备用"
+        url: "https://pan.xunlei.com/s/REPLACE_EFFICIENCY_XUNLEI"
+        command: ""
+        extract_code: ""
+      - provider: "uc"
+        label: "UC 网盘高速备用"
+        url: "https://drive.uc.cn/s/REPLACE_EFFICIENCY_UC"
+        command: ""
+        extract_code: ""
+
   media:
     title: "【影音图像】开源免费工具合集总包（持续更新）"
-    quark_url: "https://pan.quark.cn/s/REPLACE_MEDIA_PACK"
-    extract_code: ""
-    quark_command: "/~REPLACE_MEDIA~:/"
-    note: "内含 Umi-OCR、LosslessCut、OBS、PotPlayer 等离线免费影音处理神器"
+    note: "内含 Umi-OCR、LosslessCut、Upscayl AI放大、OBS、HandBrake 等离线免费影音处理神器"
+    mirrors:
+      - provider: "quark"
+        label: "夸克网盘高速转存（推荐）"
+        url: "https://pan.quark.cn/s/REPLACE_MEDIA_QUARK"
+        command: "/~REPLACE_MEDIA~:/"
+        extract_code: ""
+      - provider: "xunlei"
+        label: "迅雷网盘高速备用"
+        url: "https://pan.xunlei.com/s/REPLACE_MEDIA_XUNLEI"
+        command: ""
+        extract_code: ""
+      - provider: "uc"
+        label: "UC 网盘高速备用"
+        url: "https://drive.uc.cn/s/REPLACE_MEDIA_UC"
+        command: ""
+        extract_code: ""
+
   system:
     title: "【系统与下载】装机必备开源神器总包（持续更新）"
-    quark_url: "https://pan.quark.cn/s/REPLACE_SYSTEM_PACK"
-    extract_code: ""
-    quark_command: "/~REPLACE_SYSTEM~:/"
-    note: "内含 RustDesk、Motrix、PeaZip、WizTree 等无广告装机工具安装包"
-  ai-dev:
-    title: "【AI与极客】本地开源 AI 客户端合集总包（持续更新）"
-    quark_url: "https://pan.quark.cn/s/REPLACE_AI_PACK"
-    extract_code: ""
-    quark_command: "/~REPLACE_AI~:/"
-    note: "内含 Cherry Studio、Ollama、LM Studio 等离线 AI 效率客户端与中文配置指南"
+    note: "内含 RustDesk、Motrix、Ventoy、PeaZip 等无广告装机工具官方原版安装包"
+    mirrors:
+      - provider: "quark"
+        label: "夸克网盘高速转存（推荐）"
+        url: "https://pan.quark.cn/s/REPLACE_SYSTEM_QUARK"
+        command: "/~REPLACE_SYSTEM~:/"
+        extract_code: ""
+      - provider: "xunlei"
+        label: "迅雷网盘高速备用"
+        url: "https://pan.xunlei.com/s/REPLACE_SYSTEM_XUNLEI"
+        command: ""
+        extract_code: ""
+      - provider: "uc"
+        label: "UC 网盘高速备用"
+        url: "https://drive.uc.cn/s/REPLACE_SYSTEM_UC"
+        command: ""
+        extract_code: ""
 
-# 单品专属夸克链接（按文章 slug 配置，slug 对应 content/tools/{slug}.md 的文件名）
+  ai-dev:
+    title: "【AI与极客】本地开源 AI 客户端与模型整合总包（持续更新）"
+    note: "内含 Cherry Studio、Ollama、ComfyUI 等大体积离线 AI 工具整合包与中文配置指南"
+    mirrors:
+      - provider: "quark"
+        label: "夸克网盘高速转存（推荐）"
+        url: "https://pan.quark.cn/s/REPLACE_AI_QUARK"
+        command: "/~REPLACE_AI~:/"
+        extract_code: ""
+      - provider: "xunlei"
+        label: "迅雷网盘高速备用"
+        url: "https://pan.xunlei.com/s/REPLACE_AI_XUNLEI"
+        command: ""
+        extract_code: ""
+      - provider: "uc"
+        label: "UC 网盘高速备用"
+        url: "https://drive.uc.cn/s/REPLACE_AI_UC"
+        command: ""
+        extract_code: ""
+
+# 单品专属多网盘链接（按 slug 优先匹配；可只填夸克，也可同时填迅雷/UC 吃多份拉新）
 tools:
   localsend:
-    title: "LocalSend 最新版 Windows / Mac / Android / iOS 完整安装包"
-    quark_url: "https://pan.quark.cn/s/REPLACE_LOCALSEND"
-    extract_code: ""
-    quark_command: "/~REPLACE_LOCALSEND~:/"
+    title: "LocalSend 最新版 Windows / Mac / Android 完整安装包"
     version: "v1.17.0"
     updated_at: "2026-12-02"
     note: "已同步 GitHub 官方最新 Release 安装包 + 免安装绿色便携版"
+    mirrors:
+      - provider: "quark"
+        label: "夸克网盘高速转存"
+        url: "https://pan.quark.cn/s/REPLACE_LOCALSEND_QUARK"
+        command: "/~REPLACE_LOCALSEND~:/"
+        extract_code: ""
+      - provider: "xunlei"
+        label: "迅雷网盘高速备用"
+        url: "https://pan.xunlei.com/s/REPLACE_LOCALSEND_XUNLEI"
+        command: ""
+        extract_code: ""
 
   umi-ocr:
     title: "Umi-OCR 离线免费文字识别（PaddleOCR 完整整合包）"
-    quark_url: "https://pan.quark.cn/s/REPLACE_UMI_OCR"
-    extract_code: ""
-    quark_command: "/~REPLACE_UMI_OCR~:/"
     version: "v2.1.5"
     updated_at: "2026-12-02"
     note: "解压即用，内置离线高精度中英文识别模型，无需联网与配环境"
+    mirrors:
+      - provider: "quark"
+        label: "夸克网盘高速转存"
+        url: "https://pan.quark.cn/s/REPLACE_UMI_OCR_QUARK"
+        command: "/~REPLACE_UMI_OCR~:/"
+        extract_code: ""
+      - provider: "xunlei"
+        label: "迅雷网盘高速备用"
+        url: "https://pan.xunlei.com/s/REPLACE_UMI_OCR_XUNLEI"
+        command: ""
+        extract_code: ""
 
   rustdesk:
     title: "RustDesk 开源免费远程桌面全平台安装包（Win/Mac/Android）"
-    quark_url: "https://pan.quark.cn/s/REPLACE_RUSTDESK"
-    extract_code: ""
-    quark_command: "/~REPLACE_RUSTDESK~:/"
-    version: "v1.3.x"
+    version: "v1.3.8"
     updated_at: "2026-12-02"
     note: "含官方最新客户端及一键自建中继服务器配置脚本"
+    mirrors:
+      - provider: "quark"
+        label: "夸克网盘高速转存"
+        url: "https://pan.quark.cn/s/REPLACE_RUSTDESK_QUARK"
+        command: "/~REPLACE_RUSTDESK~:/"
+        extract_code: ""
+      - provider: "xunlei"
+        label: "迅雷网盘高速备用"
+        url: "https://pan.xunlei.com/s/REPLACE_RUSTDESK_XUNLEI"
+        command: ""
+        extract_code: ""
 
   losslesscut:
     title: "LosslessCut 开源无损视频极速剪切工具（Win/Mac 绿色版）"
-    quark_url: "https://pan.quark.cn/s/REPLACE_LOSSLESSCUT"
-    extract_code: ""
-    quark_command: "/~REPLACE_LOSSLESSCUT~:/"
     version: "v3.64.0"
     updated_at: "2026-12-02"
     note: "支持 MP4/MKV/MOV 毫秒级无损裁剪与合并，不重编码不掉画质"
+    mirrors:
+      - provider: "quark"
+        label: "夸克网盘高速转存"
+        url: "https://pan.quark.cn/s/REPLACE_LOSSLESSCUT_QUARK"
+        command: "/~REPLACE_LOSSLESSCUT~:/"
+        extract_code: ""
+      - provider: "xunlei"
+        label: "迅雷网盘高速备用"
+        url: "https://pan.xunlei.com/s/REPLACE_LOSSLESSCUT_XUNLEI"
+        command: ""
+        extract_code: ""

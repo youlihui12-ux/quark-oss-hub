@@ -2,7 +2,7 @@
 
 {% block content %}
 <section class="hero">
-  <div class="hero-badge">每日自动追踪 GitHub 高星开源工具 · 100% 免费无广告</div>
+  <div class="hero-badge">每日自动追踪 GitHub 高星开源工具 · 多网盘高速镜像 · 100% 免费无广</div>
   <h1>{{ site.name }}</h1>
   <p class="hero-sub">{{ site.tagline }}</p>
 
@@ -10,7 +10,7 @@
     <input
       id="toolSearchInput"
       type="search"
-      placeholder="搜索工具名、功能或场景，如：局域网传输、OCR、远程桌面、视频剪辑..."
+      placeholder="搜索工具名、功能或场景，如：局域网传输、OCR、远程桌面、AI客户端..."
       autocomplete="off"
     />
     <span class="search-hint" id="searchCount">共 {{ total_tools }} 款</span>
@@ -23,6 +23,26 @@
     {% endfor %}
   </div>
 </section>
+
+{% if mega_bundle.enabled and mega_bundle.mirrors %}
+<section class="mega-banner">
+  <div class="mega-content">
+    <span class="mega-badge">{{ mega_bundle.badge }}</span>
+    <h2>{{ mega_bundle.title }}</h2>
+    <p>{{ mega_bundle.description }}</p>
+  </div>
+  <div class="mega-actions">
+    {% for m in mega_bundle.mirrors %}
+    <a
+      class="btn btn-{{ m.provider }}"
+      href="{{ m.url }}"
+      target="_blank"
+      rel="noopener noreferrer nofollow"
+    >{{ m.label }}</a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 
 <section class="tool-grid" id="toolGrid">
   {% for tool in tools %}

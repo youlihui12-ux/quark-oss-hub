@@ -559,6 +559,103 @@ a:hover {
   background: var(--quark-hover);
 }
 
+.btn-xunlei {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.btn-xunlei:hover {
+  background: #1e40af;
+}
+
+.btn-uc {
+  background: #d97706;
+  color: #fff;
+}
+
+.btn-uc:hover {
+  background: #b45309;
+}
+
+.mirror-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.mirror-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mega-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #fff;
+  border-radius: 18px;
+  padding: 24px 26px;
+  margin-bottom: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  box-shadow: var(--shadow);
+}
+
+.mega-content {
+  max-width: 640px;
+}
+
+.mega-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #0f172a;
+  background: #fde047;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.mega-banner h2 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+}
+
+.mega-banner p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.mega-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mega-card {
+  margin-top: 20px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #fff;
+}
+
+.mega-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+}
+
+.mega-card p {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
 .btn-outline {
   background: #fff;
   border-color: #94a3b8;

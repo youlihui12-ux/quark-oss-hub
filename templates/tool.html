@@ -34,23 +34,21 @@
       </div>
     </header>
 
-    <!-- 顶部快速直达锚点 -->
     <div class="quick-jump">
-      <span>不想等 GitHub 龟速下载？</span>
-      <a href="#download-box" class="btn btn-primary btn-sm">直达国内夸克高速镜像 ↓</a>
+      <span>国内直连 GitHub 慢？已同步多网盘原版高速镜像</span>
+      <a href="#download-box" class="btn btn-primary btn-sm">直达多网盘高速下载 ↓</a>
     </div>
 
-    <!-- 正文内容 -->
     <div class="prose">
       {{ tool.html_body | safe }}
     </div>
 
-    <!-- 核心变现：夸克网盘国内高速镜像卡片 + 官方直链 -->
+    <!-- 多网盘并列高速镜像转化卡片（夸克 + 迅雷 + UC 三通道最大化拉新命中率） -->
     <section id="download-box" class="download-card">
       <div class="download-header">
         <div>
           <span class="dl-tag">
-            {% if tool.quark.mode == 'single' %}单品高速镜像{% else %}分类合集高速镜像{% endif %}
+            {% if tool.quark.mode == 'single' %}单品多网盘高速镜像{% else %}分类合集多网盘镜像{% endif %}
           </span>
           <h2>{{ tool.quark.title | default(tool.cn_name ~ " 安装包高速下载") }}</h2>
         </div>
@@ -61,37 +59,39 @@
       <p class="dl-note">{{ tool.quark.note }}</p>
       {% endif %}
 
-      <div class="dl-actions">
-        <a
-          class="btn btn-quark"
-          href="{{ tool.quark.quark_url }}"
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-        >
-          打开夸克网盘高速转存
-        </a>
-
-        {% if tool.quark.quark_command %}
-        <button
-          type="button"
-          class="btn btn-outline copy-btn"
-          data-copy="{{ tool.quark.quark_command }}"
-          data-label="夸克口令已复制，打开手机夸克 App 即可自动弹窗转存"
-        >
-          一键复制夸克口令
-        </button>
-        {% endif %}
-
-        {% if tool.quark.extract_code %}
-        <button
-          type="button"
-          class="btn btn-outline copy-btn"
-          data-copy="{{ tool.quark.extract_code }}"
-          data-label="提取码已复制：{{ tool.quark.extract_code }}"
-        >
-          提取码：{{ tool.quark.extract_code }}（点此复制）
-        </button>
-        {% endif %}
+      <div class="mirror-grid">
+        {% for m in tool.quark.mirrors %}
+        <div class="mirror-row">
+          <a
+            class="btn btn-{{ m.provider }}"
+            href="{{ m.url }}"
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+          >
+            {{ m.label }}
+          </a>
+          {% if m.command %}
+          <button
+            type="button"
+            class="btn btn-outline btn-sm copy-btn"
+            data-copy="{{ m.command }}"
+            data-label="口令已复制，打开对应网盘 App 即可自动弹窗转存"
+          >
+            复制口令
+          </button>
+          {% endif %}
+          {% if m.extract_code %}
+          <button
+            type="button"
+            class="btn btn-outline btn-sm copy-btn"
+            data-copy="{{ m.extract_code }}"
+            data-label="提取码已复制：{{ m.extract_code }}"
+          >
+            提取码：{{ m.extract_code }}
+          </button>
+          {% endif %}
+        </div>
+        {% endfor %}
       </div>
 
       <p class="dl-tip">{{ global_notice }}</p>
@@ -104,7 +104,26 @@
       </div>
     </section>
 
-    <!-- 微信公众号自动回复承接模块 -->
+    <!-- 全站大体积合集包（高 CPS 会员分成核心转化位） -->
+    {% if mega_bundle.enabled and mega_bundle.mirrors %}
+    <section class="mega-card">
+      <span class="mega-badge">{{ mega_bundle.badge }}</span>
+      <h3>{{ mega_bundle.title }}</h3>
+      <p>{{ mega_bundle.description }}</p>
+      <div class="dl-actions">
+        {% for m in mega_bundle.mirrors %}
+        <a
+          class="btn btn-{{ m.provider }} btn-sm"
+          href="{{ m.url }}"
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+        >{{ m.label }}</a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- 微信公众号自动回复承接 -->
     {% if wechat.enabled %}
     <section class="wechat-card">
       <div class="wechat-info">
@@ -123,7 +142,6 @@
     </section>
     {% endif %}
 
-    <!-- FAQ 区域（配合 JSON-LD 增强 SEO 富摘要展示） -->
     {% if tool.faq %}
     <section class="faq-section">
       <h2>常见问题（FAQ）</h2>
@@ -138,7 +156,6 @@
     </section>
     {% endif %}
 
-    <!-- 标签 -->
     {% if tool.tags %}
     <div class="tag-row">
       {% for tag in tool.tags %}
@@ -148,7 +165,6 @@
     {% endif %}
   </div>
 
-  <!-- 侧边栏：软件档案 + 相关推荐（内链权重传递） -->
   <aside class="article-sidebar">
     <div class="side-card">
       <h3>软件信息档案</h3>
@@ -160,7 +176,7 @@
         <div><dt>支持系统</dt><dd>{{ tool.platforms | join(", ") }}</dd></div>
         <div><dt>GitHub Star</dt><dd>{{ "{:,}".format(tool.stars) }}</dd></div>
       </dl>
-      <a href="#download-box" class="btn btn-primary btn-block">获取安装包</a>
+      <a href="#download-box" class="btn btn-primary btn-block">获取多网盘高速镜像</a>
     </div>
 
     {% if related_tools %}

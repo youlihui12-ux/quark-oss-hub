@@ -1,4 +1,4 @@
-"""Static SEO site generator: compiles content/tools/*.md + quark_links.yaml into dist/."""
+"""Static SEO site generator: compiles content/tools/*.md + multi-netdisk quark_links.yaml into dist/."""
 
 from __future__ import annotations
 
@@ -27,25 +27,69 @@ from common import (
     now_cn_iso,
     parse_frontmatter,
 )
+from generate_promo_kit import generate_promo_kit
+
+
+def _normalize_mirrors(entry: dict[str, Any]) -> list[dict[str, str]]:
+    """Support both new multi-netdisk `mirrors` list and legacy single `quark_url` format."""
+    mirrors = []
+    if entry.get("mirrors"):
+        for m in entry["mirrors"]:
+            url = str(m.get("url") or "").strip()
+            if not url:
+                continue
+            mirrors.append(
+                {
+                    "provider": str(m.get("provider") or "quark").lower(),
+                    "label": str(m.get("label") or "高速网盘转存"),
+                    "url": url,
+                    "command": str(m.get("command") or "").strip(),
+                    "extract_code": str(m.get("extract_code") or "").strip(),
+                }
+            )
+    elif entry.get("quark_url"):
+        mirrors.append(
+            {
+                "provider": "quark",
+                "label": "夸克网盘高速转存",
+                "url": str(entry["quark_url"]).strip(),
+                "command": str(entry.get("quark_command") or "").strip(),
+                "extract_code": str(entry.get("extract_code") or "").strip(),
+            }
+        )
+    return mirrors
 
 
 def _resolve_quark_entry(tool: dict[str, Any], quark_cfg: dict[str, Any]) -> dict[str, Any]:
-    """Resolve per-tool Quark link first; fallback seamlessly to category master pack."""
+    """Resolve per-tool multi-netdisk links first; fallback seamlessly to category master pack."""
     slug = tool["slug"]
     cat = tool.get("category", "efficiency")
     tool_map = quark_cfg.get("tools") or {}
     cat_packs = quark_cfg.get("category_packs") or {}
 
-    if slug in tool_map and tool_map[slug].get("quark_url"):
+    if slug in tool_map:
         entry = dict(tool_map[slug])
-        entry["mode"] = "single"
-        entry["is_placeholder"] = "REPLACE_" in str(entry.get("quark_url", ""))
-        return entry
+        mirrors = _normalize_mirrors(entry)
+        if mirrors:
+            entry["mirrors"] = mirrors
+            entry["mode"] = "single"
+            entry["is_placeholder"] = any("REPLACE_" in m["url"] for m in mirrors)
+            return entry
 
     fallback = dict(cat_packs.get(cat) or next(iter(cat_packs.values()), {}))
+    mirrors = _normalize_mirrors(fallback)
+    fallback["mirrors"] = mirrors
     fallback["mode"] = "pack"
-    fallback["is_placeholder"] = "REPLACE_" in str(fallback.get("quark_url", ""))
+    fallback["is_placeholder"] = (not mirrors) or any("REPLACE_" in m["url"] for m in mirrors)
     return fallback
+
+
+def _resolve_mega_bundle(quark_cfg: dict[str, Any]) -> dict[str, Any]:
+    raw = dict(quark_cfg.get("mega_bundle") or {})
+    if not raw.get("enabled"):
+        return {"enabled": False, "mirrors": []}
+    raw["mirrors"] = _normalize_mirrors(raw)
+    return raw
 
 
 def _load_tools(config: dict[str, Any], quark_cfg: dict[str, Any]) -> list[dict[str, Any]]:
@@ -95,36 +139,35 @@ def _load_tools(config: dict[str, Any], quark_cfg: dict[str, Any]) -> list[dict[
         tool["quark"] = _resolve_quark_entry(tool, quark_cfg)
         tools.append(tool)
 
-    # Sort newest first, then by GitHub stars descending
     tools.sort(key=lambda x: (x["published_at"], x["stars"]), reverse=True)
     return tools
 
 
 def _write_pending_pack_report(tools: list[dict[str, Any]]) -> None:
-    """Generate data/pending_pack.md listing tools that still need custom Quark links."""
+    """Generate data/pending_pack.md listing tools needing real netdisk links + promo kit paths."""
     lines = [
-        "# 待配置夸克单品链接清单",
+        "# 待配置多网盘链接与公域推广清单",
         "",
         f"最后更新：{now_cn_iso()}",
         "",
-        "以下软件当前正在使用【分类合集兜底链接】或仍包含示例占位符（`REPLACE_`）。",
-        "建议优先把下载量高的热门软件官方 Release 安装包转存到夸克网盘，通过任推邦生成推广链接后填入 `data/quark_links.yaml`，推送即自动全站生效。",
+        "以下软件当前仍包含示例占位符（`REPLACE_`）或仅使用分类总包兜底。",
+        "1. 建议先在 `data/quark_links.yaml` 填好 `mega_bundle` 与 4 个 `category_packs` 的真实任推邦链接（夸克/迅雷/UC），即可实现全站 100% 计费；",
+        "2. 每天挑 1 篇配套的 `data/promo_kits/{slug}.md` 复制发到小红书/知乎/闲鱼，可在 SEO 冷启动期立刻拿到当日转化！",
         "",
-        "| 软件名称 | Slug | 分类 | Stars | 当前状态 | 官方 Release 下载页 |",
-        "| :--- | :--- | :--- | :---: | :--- | :--- |",
+        "| 软件名称 | Slug | 分类 | Stars | 链接状态 | 配套公域文案 | 官方 Release |",
+        "| :--- | :--- | :--- | :---: | :--- | :--- | :--- |",
     ]
-    pending_count = 0
     for t in tools:
         q = t["quark"]
-        if q["mode"] == "pack" or q["is_placeholder"]:
-            pending_count += 1
-            status = "使用占位符链接（待替换）" if q["is_placeholder"] else "分类总包兜底中"
-            lines.append(
-                f"| {t['cn_name']} | `{t['slug']}` | {t['category_name']} | {t['stars']:,} | {status} | {t['release_url']} |"
-            )
-
-    if pending_count == 0:
-        lines.append("| — | — | — | — | 全部已配置正式单品链接 | — |")
+        if q["is_placeholder"]:
+            status = "待替换真实网盘链接"
+        elif q["mode"] == "pack":
+            status = "分类总包计费中"
+        else:
+            status = "单品多网盘计费中"
+        lines.append(
+            f"| {t['cn_name']} | `{t['slug']}` | {t['category_name']} | {t['stars']:,} | {status} | `data/promo_kits/{t['slug']}.md` | {t['release_url']} |"
+        )
 
     PENDING_PACK_PATH.parent.mkdir(parents=True, exist_ok=True)
     PENDING_PACK_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -139,10 +182,7 @@ def _write_sitemap_robots_feed(
     base_url = site.get("base_url", "").rstrip("/")
     today = now_cn_date()
 
-    # sitemap.xml
-    urls = [
-        (f"{base_url}/", today, "daily", "1.0"),
-    ]
+    urls = [(f"{base_url}/", today, "daily", "1.0")]
     for cat in categories:
         urls.append((f"{base_url}/category/{cat['slug']}/", today, "daily", "0.8"))
     for t in tools:
@@ -165,11 +205,9 @@ def _write_sitemap_robots_feed(
     )
     (DIST_DIR / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
 
-    # robots.txt
     robots = f"User-agent: *\nAllow: /\n\nSitemap: {base_url}/sitemap.xml\n"
     (DIST_DIR / "robots.txt").write_text(robots, encoding="utf-8")
 
-    # feed.xml (RSS 2.0)
     def _xml_esc(s: str) -> str:
         return (
             s.replace("&", "&amp;")
@@ -202,7 +240,6 @@ def _write_sitemap_robots_feed(
     )
     (DIST_DIR / "feed.xml").write_text(rss_xml, encoding="utf-8")
 
-    # IndexNow verification file if configured
     indexnow_key = os.getenv("INDEXNOW_KEY", "").strip()
     if indexnow_key:
         (DIST_DIR / f"{indexnow_key}.txt").write_text(indexnow_key, encoding="utf-8")
@@ -214,18 +251,21 @@ def build_all() -> None:
     site = config.get("site", {})
     categories = config.get("categories", [])
     wechat = config.get("wechat", {})
+    mega_bundle = _resolve_mega_bundle(quark_cfg)
     base_url = site.get("base_url", "").rstrip("/")
     parsed = urlparse(base_url)
     base_path = parsed.path.rstrip("/") if parsed.path and parsed.path != "/" else ""
 
     tools = _load_tools(config, quark_cfg)
 
-    # Clean dist directory
+    # Generate ready-to-paste public traffic promo kits for all tools
+    for t in tools:
+        generate_promo_kit(t, site, wechat)
+
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
     DIST_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Copy static assets
     if STATIC_DIR.exists():
         shutil.copytree(STATIC_DIR, DIST_DIR / "assets", dirs_exist_ok=True)
 
@@ -234,7 +274,6 @@ def build_all() -> None:
         autoescape=select_autoescape(["html", "xml"]),
     )
 
-    # Enrich categories with tool counts
     cat_cards = []
     for c in categories:
         cat_tools = [t for t in tools if t["category"] == c["slug"]]
@@ -246,6 +285,7 @@ def build_all() -> None:
         "base_path": base_path,
         "categories": cat_cards,
         "wechat": wechat,
+        "mega_bundle": mega_bundle,
         "global_notice": quark_cfg.get("global_notice", ""),
         "build_date": now_cn_date(),
         "total_tools": len(tools),
@@ -286,7 +326,6 @@ def build_all() -> None:
             extra = [t for t in tools if t["slug"] != tool["slug"] and t not in related]
             related.extend(extra[: 3 - len(related)])
 
-        # Build JSON-LD structured data for SEO (SoftwareApplication + FAQPage)
         software_ld = {
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
@@ -327,7 +366,7 @@ def build_all() -> None:
         )
         (out_dir / "index.html").write_text(html, encoding="utf-8")
 
-    # 4. Client-side search index JSON
+    # 4. Client-side search index
     search_index = [
         {
             "slug": t["slug"],
@@ -347,11 +386,13 @@ def build_all() -> None:
         json.dumps(search_index, ensure_ascii=False), encoding="utf-8"
     )
 
-    # 5. Sitemap, robots.txt, RSS feed, pending_pack report
     _write_sitemap_robots_feed(config, tools, categories)
     _write_pending_pack_report(tools)
 
-    print(f"[build] Generated {len(tools)} tool page(s) and {len(categories)} category page(s) in {DIST_DIR}")
+    print(
+        f"[build] Generated {len(tools)} tool page(s), {len(categories)} category page(s), "
+        f"and {len(tools)} social promo kit(s) in {DIST_DIR}"
+    )
 
 
 if __name__ == "__main__":

@@ -75,6 +75,48 @@ repos:
     cn_name: "HandBrake"
     keywords: ["开源视频压缩转码", "免费格式转换器", "视频体积无损缩小"]
 
+  - repo: "upscayl/upscayl"
+    slug: "upscayl"
+    category: "media"
+    cn_name: "Upscayl"
+    keywords: ["开源AI图片无损放大", "老照片高清修复", "离线AI超分神器"]
+
+  - repo: "ONLYOFFICE/DesktopEditors"
+    slug: "onlyoffice"
+    category: "efficiency"
+    cn_name: "ONLYOFFICE"
+    keywords: ["免费开源Office", "WPS无广告平替", "兼容Word和Excel"]
+
+  - repo: "Ventoy/Ventoy"
+    slug: "ventoy"
+    category: "system"
+    cn_name: "Ventoy"
+    keywords: ["开源启动U盘制作神器", "重装系统无捆绑工具", "多ISO启动盘"]
+
+  - repo: "ShareX/ShareX"
+    slug: "sharex"
+    category: "media"
+    cn_name: "ShareX"
+    keywords: ["Windows免费开源截图录屏", "滚动长截图", "GIF录制神器"]
+
+  - repo: "ollama/ollama"
+    slug: "ollama"
+    category: "ai-dev"
+    cn_name: "Ollama"
+    keywords: ["本地部署DeepSeek神器", "离线运行开源大模型", "一键跑本地AI"]
+
+  - repo: "comfyanonymous/ComfyUI"
+    slug: "comfyui"
+    category: "ai-dev"
+    cn_name: "ComfyUI"
+    keywords: ["开源AI绘画工作流", "本地AI绘图整合包", "免费开源生图神器"]
+
+  - repo: "audacity/audacity"
+    slug: "audacity"
+    category: "media"
+    cn_name: "Audacity"
+    keywords: ["免费开源音频剪辑软件", "人声降噪提取", "播客录音修音神器"]
+
 # 当种子库全部发布完毕后，自动按以下 GitHub 搜索主题每日发掘新工具
 discovery_queries:
   - query: "topic:desktop-app stars:>2000 archived:false"
