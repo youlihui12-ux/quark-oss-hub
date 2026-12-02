@@ -315,13 +315,20 @@ def build_all() -> None:
     for t in tools:
         generate_promo_kit(t, site, wechat)
 
-    # Also build private local Xiaohongshu 3:4 visual card studio if present
+    # Also build private local Xiaohongshu 3:4 visual card studio & omni-channel hub
     try:
         from generate_xhs_cards import build_xhs_studio
 
         build_xhs_studio(tools, collections, site, wechat)
     except Exception as exc:
         print(f"[warn] XHS card studio skipped: {exc}")
+
+    try:
+        from generate_omni_promo import build_omni_hub
+
+        build_omni_hub(tools)
+    except Exception as exc:
+        print(f"[warn] Omni-channel hub skipped: {exc}")
 
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
