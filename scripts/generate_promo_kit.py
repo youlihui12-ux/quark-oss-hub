@@ -27,8 +27,9 @@ def generate_promo_kit(tool: dict[str, Any], site: dict[str, Any], wechat: dict[
 
     content = f"""# {name} · 公域引流爆款文案包（直接复制发布，5 分钟搞定当日流量）
 
-> 目标落地页：{page_url}
+> 目标落地页（已内置夸克 + UC 双网盘永久高速镜像）：{page_url}
 > 对应网盘配置：`data/quark_links.yaml` → `{slug}`（或分类总包）
+> 💡 任推邦合规提示：发帖后顺手保留 1 张发帖截图作为推广凭证，以备官方抽检。
 
 ---
 
