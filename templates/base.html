@@ -54,6 +54,9 @@
       </div>
       <p class="disclaimer">
         免责声明：本站所推荐软件均为 GitHub 公开开源项目，软件版权归原作者所有。本站仅提供中文评测教程与官方原版安装包国内加速备份，严禁用于侵权或非法用途。
+        {% if partner_invite is defined and partner_invite.enabled %}
+        <br />{{ partner_invite.text }}
+        {% endif %}
       </p>
     </div>
   </footer>

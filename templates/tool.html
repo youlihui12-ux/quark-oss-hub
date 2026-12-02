@@ -138,6 +138,21 @@
     </section>
     {% endif %}
 
+    <!-- 高单价 AI 工具推广位（千问办公审核通过并开启后自动全站生效） -->
+    {% if featured_ai_promo.enabled %}
+    <section class="ai-promo-card">
+      <div class="ai-promo-text">
+        <span class="mega-badge">{{ featured_ai_promo.badge }}</span>
+        <h3>{{ featured_ai_promo.title }}</h3>
+        <p>{{ featured_ai_promo.description }}</p>
+        <a class="btn btn-primary btn-sm" href="{{ featured_ai_promo.url }}" target="_blank" rel="noopener noreferrer nofollow">{{ featured_ai_promo.cta_label }}</a>
+      </div>
+      {% if featured_ai_promo.qr_uri %}
+      <img src="{{ featured_ai_promo.qr_uri }}" alt="扫码领取 AI 办公礼包" width="108" height="108" />
+      {% endif %}
+    </section>
+    {% endif %}
+
     <!-- 微信公众号自动回复承接 -->
     {% if wechat.enabled %}
     <section class="wechat-card">

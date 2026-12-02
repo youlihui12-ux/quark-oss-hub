@@ -299,6 +299,12 @@ def build_all() -> None:
     categories = config.get("categories", [])
     wechat = config.get("wechat", {})
     mega_bundle = _resolve_mega_bundle(quark_cfg)
+    featured_ai_promo = dict(quark_cfg.get("featured_ai_promo") or {})
+    if featured_ai_promo.get("enabled") and featured_ai_promo.get("url"):
+        featured_ai_promo["qr_uri"] = _qr_data_uri(str(featured_ai_promo["url"]))
+    else:
+        featured_ai_promo["enabled"] = False
+    partner_invite = dict(quark_cfg.get("partner_invite") or {})
     base_url = site.get("base_url", "").rstrip("/")
     parsed = urlparse(base_url)
     base_path = parsed.path.rstrip("/") if parsed.path and parsed.path != "/" else ""
@@ -342,6 +348,8 @@ def build_all() -> None:
         "collections": collections,
         "wechat": wechat,
         "mega_bundle": mega_bundle,
+        "featured_ai_promo": featured_ai_promo,
+        "partner_invite": partner_invite,
         "global_notice": quark_cfg.get("global_notice", ""),
         "build_date": now_cn_date(),
         "total_tools": len(tools),
