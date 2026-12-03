@@ -1,91 +1,75 @@
-# 开源神器库 · 任推邦夸克网盘 SEO 全自动推广系统（方案 A）
+# 2026 开源免费装机神器大全（Win / Mac 通用 · 无广告 · 国内高速镜像）
 
-一套**零服务器成本、全合规、每天自动更新**的垂直开源软件资源站系统：
-- 每天北京时间 09:00 由 **GitHub Actions** 自动触发；
-- 自动从精选种子库 / GitHub 高星桌面开源工具采集最新版本与安装包信息；
-- 调用任意 OpenAI 兼容大模型（DeepSeek / 火山方舟豆包 / 硅基流动 / OpenAI 等）撰写高质量中文 SEO 教程；
-- 自动挂载你的**夸克网盘单品链接或分类合集兜底链接**（统一在 `data/quark_links.yaml` 管理，改一处全站 20 秒生效）；
-- 自动生成带 **JSON-LD 结构化数据、Sitemap、RSS、站内实时搜索** 的静态站，部署到 GitHub Pages 或 Cloudflare Pages，并自动推送 Bing/IndexNow 与百度收录。
+> 🌐 **在线完整导航与中文图文教程站**：[https://youlihui12-ux.github.io/quark-oss-hub/](https://youlihui12-ux.github.io/quark-oss-hub/)
+>
+> 收录 **19 款 GitHub 高星合法开源免费软件**，告别商业软件频繁弹窗、会员捆绑与海外 GitHub 直连下载超时。全部提供 **官方原版筛选 + 中文安装避坑教程 + 夸克 / UC 双高速镜像**（永久免提取码）。
 
 ---
 
-## 目录结构
+## 一键转存全站总合集（持续同步更新）
 
-```text
-quark-oss-hub/
-├── config.yaml                    # 站点名称、域名、分类、公众号承接、每日篇数
-├── data/
-│   ├── quark_links.yaml           # ★ 核心变现表：夸克分类总包兜底 + 单品专属链接/口令
-│   ├── seed_repos.yaml            # 精选开源软件种子库 + GitHub 自动发现关键词
-│   ├── registry.json              # 已发布记录去重表（程序自动维护）
-│   └── pending_pack.md            # 待上传夸克单品链接清单（程序自动生成）
-├── content/tools/*.md             # 所有软件教程文章（Markdown + YAML Frontmatter）
-├── scripts/
-│   ├── fetch_tools.py             # GitHub 开源工具与 Release 安装包采集
-│   ├── generate_article.py        # LLM SEO 教程写作（含离线模板兜底）
-│   ├── build_site.py              # 静态站构建 + Sitemap/RSS/搜索索引/待打包清单
-│   ├── submit_seo.py              # IndexNow (Bing) & 百度收录自动推送
-│   └── run_daily.py               # 每日流水线总控入口
-├── templates/ & static/           # SEO 响应式前端模板（含夸克一键复制转化卡片）
-└── .github/workflows/
-    ├── daily-publish.yml          # 每天定时全自动采集 -> 写作 -> 提交 -> 部署
-    └── deploy-only.yml            # 每次修改 quark_links.yaml 后自动秒级重部署
-```
+| 通道 | 推荐场景 | 永久免密直达链接 |
+| :--- | :--- | :--- |
+| **夸克网盘（推荐）** | 手机夸克 App 扫码/点击一键转存，大文件不限速 | [夸克网盘 · 开源神器库总合集](https://pan.quark.cn/s/2df4abd6a190) |
+| **UC 网盘（备用）** | UC 浏览器 / UC 网盘免密高速保存 | [UC 网盘 · 开源神器库总合集](https://drive.uc.cn/s/2f393a8822224?public=1) |
+| **AI 办公工作台推荐** | 长文档总结、表格分析、会议纪要一站式 AI 办公 | [免费领取千问办公 PC 端 AI 大礼包 →](https://qwenwork.cn/campaign/new-user-gift?utm_campaign=newcomer28&utm_source=rentuibang&utm_content=28newcomer653) |
 
 ---
 
-## 10 分钟上线全流程
+## 四大分类精选清单（19 款开源神器）
 
-### 第 1 步：把任推邦的夸克链接填入 `data/quark_links.yaml`
-1. 在任推邦申请通过「夸克网盘拉新」推广权限。
-2. 先在你的夸克网盘建好 **4 个分类合集文件夹**（效率办公 / 影音图像 / 系统与下载 / AI与极客），各自生成任推邦推广链接与口令，填入 `data/quark_links.yaml` 的 `category_packs` 下。
-   > 只要填好这 4 个分类总包，以后每天全自动新写的任何开源工具文章，都会**自动带上对应分类的夸克合集链接**，实现真正的零断层自动变现！
-3. 再把首批 4 款热门软件（LocalSend / Umi-OCR / RustDesk / LosslessCut）的官方原版安装包上传到夸克网盘，填入 `tools` 下替换 `REPLACE_*`。
+### 1. 效率办公（`01-效率办公`）
+> 高速分类总包：[夸克网盘直达](https://pan.quark.cn/s/9f66426d0313) ｜ [UC 网盘直达](https://drive.uc.cn/s/8fa08d3baa3f4?public=1)
 
-### 第 2 步：修改站点域名配置 `config.yaml`
-将 `site.base_url` 修改为你的实际访问地址：
-- 用 GitHub Pages：`https://<你的GitHub用户名>.github.io/<仓库名>`
-- 用 Cloudflare Pages 绑定自定义域名（**强烈推荐，国内访问速度和百度/Bing 收录友好度远高于 github.io**）：`https://你的域名.com`
+| 软件名称 | 核心功能 / 替代对象 | 支持系统 | 图文教程与选包指南 |
+| :--- | :--- | :--- | :--- |
+| **LocalSend** | 跨设备局域网原画秒传，免登录不压缩，替代微信传文件 | Win / Mac / Android / iOS | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/localsend/) |
+| **思源笔记** | 本地离线双链知识库，隐私可控，Notion 开源平替 | Win / Mac / Linux / 移动端 | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/siyuan-note/) |
+| **ONLYOFFICE** | 无广告免费开源办公套件，高兼容 Word / Excel / PPT | Win / Mac / Linux | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/onlyoffice/) |
+| **Flow Launcher** | Windows 极速启动与本地文件秒搜神器，Alfred 平替 | Windows | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/flow-launcher/) |
 
-### 第 3 步：推送到 GitHub 并配置 Secrets
-1. 在 GitHub 新建一个公开仓库（如 `quark-oss-hub`），将本项目推送上去。
-2. 在 GitHub 仓库 → **Settings → Pages → Source** 选择 **`GitHub Actions`**。
-3. 在 GitHub 仓库 → **Settings → Secrets and variables → Actions** 添加以下密钥：
-   - `LLM_BASE_URL`：大模型 API 地址（例如 DeepSeek 填 `https://api.deepseek.com/v1`）
-   - `LLM_API_KEY`：你的 API Key
-   - `LLM_MODEL`：模型名称（例如 `deepseek-chat`）
-   - `INDEXNOW_KEY`（可选）：任意 32 位随机字母数字，用于秒推 Bing 收录
-   - `BAIDU_PUSH_URL`（可选）：百度搜索资源平台的普通收录推送地址
-4. 进入仓库 **Actions → Daily Auto Publish & Deploy → Run workflow**，点击即可立即测试一次完整全自动发布！
+### 2. 影音图像与 OCR（`02-影音图像`）
+> 高速分类总包：[夸克网盘直达](https://pan.quark.cn/s/48099ddab9f5) ｜ [UC 网盘直达](https://drive.uc.cn/s/abf08031eeb64?public=1)
 
-### 第 4 步：强烈建议接入 Cloudflare Pages（免费加速 + 独立域名）
-1. 注册 Cloudflare 免费账号，购买一个便宜的独立域名（约 30~60 元/年）。
-2. 在 Cloudflare Pages 中直接关联你的 GitHub 仓库：
-   - Build command：`pip install -r requirements.txt && python scripts/run_daily.py --build-only --skip-seo`
-   - Build output directory：`dist`
-3. 以后每天 GitHub Actions 自动写入新文章并 push 后，Cloudflare Pages 会自动在 30 秒内完成全球 CDN 同步部署。
+| 软件名称 | 核心功能 / 替代对象 | 支持系统 | 图文教程与选包指南 |
+| :--- | :--- | :--- | :--- |
+| **Umi-OCR** | 100% 本地离线免费文字识别、批量截图识字、扫描 PDF 转双层可搜文档 | Windows / Linux | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/umi-ocr/) |
+| **LosslessCut** | 大视频按关键帧无损极速分割合并，几秒导出不降画质 | Win / Mac / Linux | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/losslesscut/) |
+| **OBS Studio** | 免费高清无水印录屏与直播推流行业标准 | Win / Mac / Linux | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/obs-studio/) |
+| **HandBrake** | 开源全能视频压缩转码工具，大幅瘦身视频体积 | Win / Mac / Linux | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/handbrake/) |
+| **Upscayl** | 离线开源 AI 图片无损放大、模糊老照片高清修复 | Win / Mac / Linux | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/upscayl/) |
+| **ShareX** | Windows 全能免费开源截图、滚动长截图与 GIF 录屏 | Windows | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/sharex/) |
+| **Audacity** | 免费开源多轨音频剪辑、人声降噪与播客修音神器 | Win / Mac / Linux | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/audacity/) |
+
+### 3. 系统装机与下载（`03-系统与下载`）
+> 高速分类总包：[夸克网盘直达](https://pan.quark.cn/s/fc39de7517b2) ｜ [UC 网盘直达](https://drive.uc.cn/s/6009e28e39c24?public=1)
+
+| 软件名称 | 核心功能 / 替代对象 | 支持系统 | 图文教程与选包指南 |
+| :--- | :--- | :--- | :--- |
+| **RustDesk** | 开源免费远程桌面控制，清爽无广告，替代付费远控 | Win / Mac / Linux / 移动端 | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/rustdesk/) |
+| **Motrix** | 高颜值开源全能下载器，支持 HTTP / BT / 磁力多线程下载 | Win / Mac / Linux | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/motrix/) |
+| **PeaZip** | 纯净无弹窗开源解压缩软件，支持 ZIP / RAR / 7Z | Win / Mac / Linux | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/peazip/) |
+| **Ventoy** | 纯净多 ISO 启动 U 盘制作工具，重装系统告别流氓 PE | Win / Linux | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/ventoy/) |
+| **EarTrumpet** | Windows 任务栏分应用独立音量控制增强插件 | Windows | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/eartrumpet/) |
+
+### 4. 本地 AI 与极客工具（`04-AI与极客`）
+> 高速分类总包：[夸克网盘直达](https://pan.quark.cn/s/780eb2ede540) ｜ [UC 网盘直达](https://drive.uc.cn/s/44f224b8c7924?public=1)
+
+| 软件名称 | 核心功能 / 替代对象 | 支持系统 | 图文教程与选包指南 |
+| :--- | :--- | :--- | :--- |
+| **Cherry Studio** | 多模型开源 AI 桌面客户端，一键接入本地与云端大模型 | Win / Mac / Linux | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/cherry-studio/) |
+| **Ollama** | 一键本地离线部署开源大模型（DeepSeek / Qwen / Llama） | Win / Mac / Linux | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/ollama/) |
+| **ComfyUI** | 开源节点式本地 AI 绘画工作流引擎 | Win / Mac / Linux | [查看中文教程](https://youlihui12-ux.github.io/quark-oss-hub/tools/comfyui/) |
 
 ---
 
-## 本地开发与调试命令
+## 精选场景合集专题
+- [2026 新电脑装机必备开源免费软件合集（Win / Mac 通用）](https://youlihui12-ux.github.io/quark-oss-hub/collections/pc-essentials/)
+- [本地免费部署 AI 工具与客户端全家桶指南](https://youlihui12-ux.github.io/quark-oss-hub/collections/ai-local-suite/)
+- [免费开源办公软件平替大全（告别弹窗与会员）](https://youlihui12-ux.github.io/quark-oss-hub/collections/free-office-alternatives/)
+- [免费离线影音剪辑、录屏、OCR 与画质修复工具箱](https://youlihui12-ux.github.io/quark-oss-hub/collections/video-audio-tools/)
 
-```bash
-# 1. 创建虚拟环境并安装依赖
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+---
 
-# 2. 仅重新构建静态站（修改 quark_links.yaml 或模板后用）
-.venv/bin/python scripts/run_daily.py --build-only --skip-seo
-
-# 3. 本地离线演练生成 1 篇新文章（不消耗 LLM Token）
-.venv/bin/python scripts/run_daily.py --limit 1 --offline --skip-seo
-
-# 4. 本地预览生成的站点
-.venv/bin/python -m http.server 8000 -d dist
-# 浏览器打开 http://localhost:8000
-```
-
-## 日常极简运营建议（每周仅需 15 分钟）
-1. **看数据与待办**：每周打开 `data/pending_pack.md`，看看本周自动新增了哪些高星开源工具。
-2. **高转化单品升级**：把搜索流量高、下载需求大的工具，从清单里的官方 Release 直链下载原版安装包传到夸克网盘，把单品推广链接填进 `data/quark_links.yaml` 并推送，转化率通常会比分类总包提升 2~3 倍。
-3. **绝对守住底线**：只收开源免费软件和官方原版安装包，不碰破解/盗版软件，站点的 SEO 权重才会像滚雪球一样越做越值钱。
+## 合规说明
+本站仅收录 GitHub 公开合法的开源免费软件并整理中文使用教程，所有镜像均来源于原作者官方 Release，严格遵循对应开源协议，不收录任何破解或盗版内容。如果觉得有帮助，欢迎点一颗 ⭐ Star 收藏备用！
