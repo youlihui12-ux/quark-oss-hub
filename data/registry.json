@@ -135,7 +135,23 @@
       "published_at": "2026-12-03",
       "latest_version": "v0.40.19",
       "release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.19"
+    },
+    "comfyui": {
+      "repo": "comfyanonymous/ComfyUI",
+      "cn_name": "ComfyUI",
+      "category": "ai-dev",
+      "published_at": "2026-12-03",
+      "latest_version": "v0.47.0",
+      "release_url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0"
+    },
+    "audacity": {
+      "repo": "audacity/audacity",
+      "cn_name": "Audacity",
+      "category": "media",
+      "published_at": "2026-12-03",
+      "latest_version": "Audacity-4.0.2",
+      "release_url": "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2"
     }
   },
-  "last_run": "2026-12-03T14:11:09+08:00"
+  "last_run": "2026-12-03T15:49:32+08:00"
 }
