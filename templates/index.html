@@ -44,6 +44,27 @@
 </section>
 {% endif %}
 
+{% if featured_ai_promo.enabled %}
+<section class="mega-banner" style="margin-top: 16px;">
+  <div class="mega-content">
+    <span class="mega-badge">{{ featured_ai_promo.badge }}</span>
+    <h2>{{ featured_ai_promo.title }}</h2>
+    <p>{{ featured_ai_promo.description }}</p>
+  </div>
+  <div class="mega-actions" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+    <a
+      class="btn btn-primary"
+      href="{{ featured_ai_promo.url }}"
+      target="_blank"
+      rel="noopener noreferrer nofollow"
+    >{{ featured_ai_promo.cta_label }}</a>
+    {% if featured_ai_promo.qr_uri %}
+    <img src="{{ featured_ai_promo.qr_uri }}" alt="扫码领取千问办公 AI 礼包" width="88" height="88" style="border-radius:10px;background:#fff;padding:4px;" />
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
 {% if collections %}
 <section class="collections-strip">
   <div class="strip-head">
