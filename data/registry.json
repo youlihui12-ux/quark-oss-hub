@@ -151,7 +151,23 @@
       "published_at": "2026-12-03",
       "latest_version": "Audacity-4.0.2",
       "release_url": "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2"
+    },
+    "cc-switch": {
+      "repo": "farion1231/cc-switch",
+      "cn_name": "cc-switch",
+      "category": "efficiency",
+      "published_at": "2026-12-04",
+      "latest_version": "v4.0.47",
+      "release_url": "https://github.com/farion1231/cc-switch/releases/tag/v4.0.47"
+    },
+    "open-design": {
+      "repo": "nexu-io/open-design",
+      "cn_name": "open-design",
+      "category": "efficiency",
+      "published_at": "2026-12-04",
+      "latest_version": "open-design-v0.27.3",
+      "release_url": "https://github.com/nexu-io/open-design/releases/tag/open-design-v0.27.3"
     }
   },
-  "last_run": "2026-12-03T15:49:32+08:00"
+  "last_run": "2026-12-04T09:53:08+08:00"
 }
