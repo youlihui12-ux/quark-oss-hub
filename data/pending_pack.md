@@ -1,6 +1,6 @@
 # 待配置多网盘链接与公域推广清单
 
-最后更新：2026-12-05T16:53:35+08:00
+最后更新：2026-12-05T20:09:11+08:00
 
 全站已接入【夸克 + UC】双网盘永久链接并支持手机扫码秒存（拉高移动端高单价拉新率）。
 每天挑 1 篇配套的 `data/promo_kits/{slug}.md` 搭配 `data/xhs_cards/index.html` 导出的 3:4 卡片图发到小红书/知乎/闲鱼，即可持续拉升日流量！
@@ -9,6 +9,8 @@
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
 | Pake | `pake` | 效率办公 | 64,252 | 双网盘分类总包计费中 | `data/promo_kits/pake.md` | https://github.com/tw93/Pake/releases/tag/V3.21.0 |
 | pear-desktop | `pear-desktop` | 效率办公 | 34,183 | 双网盘分类总包计费中 | `data/promo_kits/pear-desktop.md` | https://github.com/pear-devs/pear-desktop/releases/tag/v3.12.1 |
+| YesPlayMusic | `yesplaymusic` | 效率办公 | 33,898 | 双网盘分类总包计费中 | `data/promo_kits/yesplaymusic.md` | https://github.com/qier222/YesPlayMusic/releases/tag/v3.1.1 |
+| BongoCat | `bongocat` | 效率办公 | 25,049 | 双网盘分类总包计费中 | `data/promo_kits/bongocat.md` | https://github.com/ayangweb/BongoCat/releases/tag/v2.4.1 |
 | cc-switch | `cc-switch` | 效率办公 | 159,017 | 双网盘分类总包计费中 | `data/promo_kits/cc-switch.md` | https://github.com/farion1231/cc-switch/releases/tag/v4.0.47 |
 | open-design | `open-design` | 效率办公 | 110,895 | 双网盘分类总包计费中 | `data/promo_kits/open-design.md` | https://github.com/nexu-io/open-design/releases/tag/open-design-v0.27.3 |
 | Ollama | `ollama` | AI 与极客工具 | 188,930 | 双网盘分类总包计费中 | `data/promo_kits/ollama.md` | https://github.com/ollama/ollama/releases/tag/v0.40.19 |

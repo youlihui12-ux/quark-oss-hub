@@ -183,7 +183,23 @@
       "published_at": "2026-12-05",
       "latest_version": "v3.12.1",
       "release_url": "https://github.com/pear-devs/pear-desktop/releases/tag/v3.12.1"
+    },
+    "yesplaymusic": {
+      "repo": "qier222/YesPlayMusic",
+      "cn_name": "YesPlayMusic",
+      "category": "efficiency",
+      "published_at": "2026-12-05",
+      "latest_version": "v3.1.1",
+      "release_url": "https://github.com/qier222/YesPlayMusic/releases/tag/v3.1.1"
+    },
+    "bongocat": {
+      "repo": "ayangweb/BongoCat",
+      "cn_name": "BongoCat",
+      "category": "efficiency",
+      "published_at": "2026-12-05",
+      "latest_version": "v2.4.1",
+      "release_url": "https://github.com/ayangweb/BongoCat/releases/tag/v2.4.1"
     }
   },
-  "last_run": "2026-12-05T16:53:34+08:00"
+  "last_run": "2026-12-05T20:09:10+08:00"
 }
