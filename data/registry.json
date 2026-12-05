@@ -167,7 +167,23 @@
       "published_at": "2026-12-04",
       "latest_version": "open-design-v0.27.3",
       "release_url": "https://github.com/nexu-io/open-design/releases/tag/open-design-v0.27.3"
+    },
+    "pake": {
+      "repo": "tw93/Pake",
+      "cn_name": "Pake",
+      "category": "efficiency",
+      "published_at": "2026-12-05",
+      "latest_version": "V3.21.0",
+      "release_url": "https://github.com/tw93/Pake/releases/tag/V3.21.0"
+    },
+    "pear-desktop": {
+      "repo": "pear-devs/pear-desktop",
+      "cn_name": "pear-desktop",
+      "category": "efficiency",
+      "published_at": "2026-12-05",
+      "latest_version": "v3.12.1",
+      "release_url": "https://github.com/pear-devs/pear-desktop/releases/tag/v3.12.1"
     }
   },
-  "last_run": "2026-12-04T09:53:08+08:00"
+  "last_run": "2026-12-05T16:53:34+08:00"
 }
