@@ -12,6 +12,9 @@
 | :--- | :--- | :--- |
 | **夸克网盘（推荐）** | 手机夸克 App 扫码/点击一键转存，大文件不限速 | [夸克网盘 · 开源神器库总合集](https://pan.quark.cn/s/2df4abd6a190) |
 | **UC 网盘（备用）** | UC 浏览器 / UC 网盘免密高速保存 | [UC 网盘 · 开源神器库总合集](https://drive.uc.cn/s/2f393a8822224?public=1) |
+| **🔥 2026 年终总结 PPT 全套** | 4 套 16:9 宽屏可编辑 PPTX + STAR 述职高分话术手册 | [夸克网盘 · 免费免密转存 →](https://pan.quark.cn/s/bc0cf4a4e7b4) |
+| **🔥 职场 Excel 自动化全套** | 预算/进度/KPI/考勤/收支 5 张带公式 XLSX + 50 函数速查 | [夸克网盘 · 免费免密转存 →](https://pan.quark.cn/s/bc40c38ddefe) |
+| **🔥 2026 职场与 AI 资料总库** | PPT + Excel + 求职简历 + AI 提示词持续同步更新 | [夸克网盘 · 职场总库直达 →](https://pan.quark.cn/s/c91e869da4ff) |
 | **AI 办公工作台推荐** | 长文档总结、表格分析、会议纪要一站式 AI 办公 | [免费领取千问办公 PC 端 AI 大礼包 →](https://qwenwork.cn/campaign/new-user-gift?utm_campaign=newcomer28&utm_source=rentuibang&utm_content=28newcomer653) |
 
 ---
