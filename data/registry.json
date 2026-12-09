@@ -247,7 +247,23 @@
       "published_at": "2026-12-08",
       "latest_version": "v0.18.0",
       "release_url": "https://github.com/crmne/spotifast/releases/tag/v0.18.0"
+    },
+    "listen1-desktop": {
+      "repo": "listen1/listen1_desktop",
+      "cn_name": "listen1_desktop",
+      "category": "efficiency",
+      "published_at": "2026-12-09",
+      "latest_version": "v2.33.0",
+      "release_url": "https://github.com/listen1/listen1_desktop/releases/tag/v2.33.0"
+    },
+    "munder-difflin": {
+      "repo": "HarnessMD/munder-difflin",
+      "cn_name": "munder-difflin",
+      "category": "efficiency",
+      "published_at": "2026-12-09",
+      "latest_version": "v0.5.5",
+      "release_url": "https://github.com/HarnessMD/munder-difflin/releases/tag/v0.5.5"
     }
   },
-  "last_run": "2026-12-08T19:45:19+08:00"
+  "last_run": "2026-12-09T20:30:11+08:00"
 }
