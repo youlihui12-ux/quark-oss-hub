@@ -1,12 +1,13 @@
 # 待配置多网盘链接与公域推广清单
 
-最后更新：2026-12-14T23:25:55+08:00
+最后更新：2026-12-16T04:07:53+08:00
 
 全站已接入【夸克 + UC】双网盘永久链接并支持手机扫码秒存（拉高移动端高单价拉新率）。
 每天挑 1 篇配套的 `data/promo_kits/{slug}.md` 搭配 `data/xhs_cards/index.html` 导出的 3:4 卡片图发到小红书/知乎/闲鱼，即可持续拉升日流量！
 
 | 软件名称 | Slug | 分类 | Stars | 链接状态 | 配套公域文案 | 官方 Release |
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
+| rustyfiles | `rustyfiles` | 效率办公 | 11,545 | 双网盘分类总包计费中 | `data/promo_kits/rustyfiles.md` | https://github.com/gelenmedya/rustyfiles/releases/tag/v1.2.2 |
 | listen1_desktop | `listen1-desktop` | 效率办公 | 11,465 | 双网盘分类总包计费中 | `data/promo_kits/listen1-desktop.md` | https://github.com/listen1/listen1_desktop/releases/tag/v2.33.0 |
 | munder-difflin | `munder-difflin` | 效率办公 | 10,518 | 双网盘分类总包计费中 | `data/promo_kits/munder-difflin.md` | https://github.com/HarnessMD/munder-difflin/releases/tag/v0.5.5 |
 | cc-haha | `cc-haha` | 效率办公 | 15,771 | 双网盘分类总包计费中 | `data/promo_kits/cc-haha.md` | https://github.com/NanmiCoder/cc-haha/releases/tag/v0.9.4 |

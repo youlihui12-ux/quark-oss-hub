@@ -263,7 +263,15 @@
       "published_at": "2026-12-09",
       "latest_version": "v0.5.5",
       "release_url": "https://github.com/HarnessMD/munder-difflin/releases/tag/v0.5.5"
+    },
+    "rustyfiles": {
+      "repo": "gelenmedya/rustyfiles",
+      "cn_name": "rustyfiles",
+      "category": "efficiency",
+      "published_at": "2026-12-16",
+      "latest_version": "v1.2.2",
+      "release_url": "https://github.com/gelenmedya/rustyfiles/releases/tag/v1.2.2"
     }
   },
-  "last_run": "2026-12-14T23:25:54+08:00"
+  "last_run": "2026-12-16T04:07:52+08:00"
 }
