@@ -6,24 +6,24 @@
 # 3. 后续如果你在任推邦也开通了迅雷网盘（长期 40% 会员分成），在 mirrors 下追加一项并 push 即可 20 秒全站生效。
 # ==============================================================================
 
-global_notice: "提示：若其中一个网盘已注册或限速，可自由切换下方【夸克网盘 / UC 网盘】任意永久高速镜像一键转存，防 GitHub 国内访问超时。"
+global_notice: "提示：12 月底推荐优先使用【UC 网盘高速免密通道】一键转存（不限速且支持手机/PC同步），如已使用夸克也可自由切换【夸克网盘】镜像，防 GitHub 国内访问超时。"
 
-# 全站置底「装机必备总合集」CPS 会员分成转化位（夸克 30% + UC 35% 会员分成双通道）
+# 全站置底「装机必备总合集」CPS 会员分成转化位（UC 35% 会员分成 + 12.19–1.5 拉新涨价红利优先 + 夸克 30% 双通道）
 mega_bundle:
   enabled: true
   badge: "装机必备 · 双网盘全站开源神器总合集"
   title: "2026 全站开源免费神器 + 本地 AI 离线整合总包（Win / Mac 持续更新）"
-  description: "一次性保存全站 4 大分类开源无广告效率工具、离线 OCR、AI 无损放大、开源 Office、无损视频剪辑与中文图文教程，双网盘持续同步更新，转存一次永久省心。"
+  description: "一次性保存全站 4 大分类开源无广告效率工具、离线 OCR、AI 无损放大、开源 Office、无损视频剪辑与中文图文教程，UC/夸克双网盘持续同步更新，转存一次永久省心。"
   mirrors:
-    - provider: "quark"
-      label: "夸克网盘高速转存全站总包（推荐）"
-      url: "https://pan.quark.cn/s/2df4abd6a190"
-      command: "我用夸克网盘给你分享了「开源神器库合集」，点击链接或复制整段内容，打开「夸克APP」即可获取。链接：https://pan.quark.cn/s/2df4abd6a190"
-      extract_code: ""
     - provider: "uc"
-      label: "UC 网盘高速转存全站总包（备用免密）"
+      label: "UC 网盘高速转存全站总包（推荐 · 免密直达）"
       url: "https://drive.uc.cn/s/2f393a8822224?public=1"
       command: "我用UC网盘给你分享了「开源神器库合集」，打开UC浏览器/UC网盘即可一键高速转存：https://drive.uc.cn/s/2f393a8822224?public=1"
+      extract_code: ""
+    - provider: "quark"
+      label: "夸克网盘高速转存全站总包（备用免密）"
+      url: "https://pan.quark.cn/s/2df4abd6a190"
+      command: "我用夸克网盘给你分享了「开源神器库合集」，点击链接或复制整段内容，打开「夸克APP」即可获取。链接：https://pan.quark.cn/s/2df4abd6a190"
       extract_code: ""
 
 # 分类总包双网盘链接（每天自动生成的所有新文章都会自动挂载对应分类的夸克 + UC 双通道链接）
@@ -32,60 +32,60 @@ category_packs:
     title: "【效率办公】开源免费神器合集总包（持续更新）"
     note: "内含 LocalSend、思源笔记、Flow Launcher、ONLYOFFICE 等开源免费效率软件指南与官方原版镜像"
     mirrors:
-      - provider: "quark"
-        label: "夸克网盘高速转存（永久免密）"
-        url: "https://pan.quark.cn/s/9f66426d0313"
-        command: "我用夸克网盘给你分享了「01-效率办公」，点击链接或复制整段内容，打开「夸克APP」即可获取。链接：https://pan.quark.cn/s/9f66426d0313"
-        extract_code: ""
       - provider: "uc"
-        label: "UC 网盘高速转存（永久免密）"
+        label: "UC 网盘高速转存（推荐 · 永久免密）"
         url: "https://drive.uc.cn/s/8fa08d3baa3f4?public=1"
         command: "我用UC网盘给你分享了「01-效率办公」开源神器合集，打开UC网盘即可高速转存：https://drive.uc.cn/s/8fa08d3baa3f4?public=1"
+        extract_code: ""
+      - provider: "quark"
+        label: "夸克网盘高速转存（备用免密）"
+        url: "https://pan.quark.cn/s/9f66426d0313"
+        command: "我用夸克网盘给你分享了「01-效率办公」，点击链接或复制整段内容，打开「夸克APP」即可获取。链接：https://pan.quark.cn/s/9f66426d0313"
         extract_code: ""
 
   media:
     title: "【影音图像】开源免费工具合集总包（持续更新）"
     note: "内含 Umi-OCR、LosslessCut、Upscayl AI放大、OBS、HandBrake 等离线免费影音处理神器"
     mirrors:
-      - provider: "quark"
-        label: "夸克网盘高速转存（永久免密）"
-        url: "https://pan.quark.cn/s/48099ddab9f5"
-        command: "我用夸克网盘给你分享了「02-影音图像」，点击链接或复制整段内容，打开「夸克APP」即可获取。链接：https://pan.quark.cn/s/48099ddab9f5"
-        extract_code: ""
       - provider: "uc"
-        label: "UC 网盘高速转存（永久免密）"
+        label: "UC 网盘高速转存（推荐 · 永久免密）"
         url: "https://drive.uc.cn/s/abf08031eeb64?public=1"
         command: "我用UC网盘给你分享了「02-影音图像」开源工具合集，打开UC网盘即可高速转存：https://drive.uc.cn/s/abf08031eeb64?public=1"
+        extract_code: ""
+      - provider: "quark"
+        label: "夸克网盘高速转存（备用免密）"
+        url: "https://pan.quark.cn/s/48099ddab9f5"
+        command: "我用夸克网盘给你分享了「02-影音图像」，点击链接或复制整段内容，打开「夸克APP」即可获取。链接：https://pan.quark.cn/s/48099ddab9f5"
         extract_code: ""
 
   system:
     title: "【系统与下载】装机必备开源神器总包（持续更新）"
     note: "内含 RustDesk、Motrix、Ventoy、PeaZip 等无广告装机工具官方原版镜像"
     mirrors:
-      - provider: "quark"
-        label: "夸克网盘高速转存（永久免密）"
-        url: "https://pan.quark.cn/s/fc39de7517b2"
-        command: "我用夸克网盘给你分享了「03-系统与下载」，点击链接或复制整段内容，打开「夸克APP」即可获取。链接：https://pan.quark.cn/s/fc39de7517b2"
-        extract_code: ""
       - provider: "uc"
-        label: "UC 网盘高速转存（永久免密）"
+        label: "UC 网盘高速转存（推荐 · 永久免密）"
         url: "https://drive.uc.cn/s/6009e28e39c24?public=1"
         command: "我用UC网盘给你分享了「03-系统与下载」开源装机合集，打开UC网盘即可高速转存：https://drive.uc.cn/s/6009e28e39c24?public=1"
+        extract_code: ""
+      - provider: "quark"
+        label: "夸克网盘高速转存（备用免密）"
+        url: "https://pan.quark.cn/s/fc39de7517b2"
+        command: "我用夸克网盘给你分享了「03-系统与下载」，点击链接或复制整段内容，打开「夸克APP」即可获取。链接：https://pan.quark.cn/s/fc39de7517b2"
         extract_code: ""
 
   ai-dev:
     title: "【AI与极客】本地开源 AI 客户端与效率工具总包（持续更新）"
     note: "内含 Cherry Studio、Ollama、ComfyUI 等本地开源 AI 工具清单与中文配置指南"
     mirrors:
-      - provider: "quark"
-        label: "夸克网盘高速转存（永久免密）"
-        url: "https://pan.quark.cn/s/780eb2ede540"
-        command: "我用夸克网盘给你分享了「04-AI与极客」，点击链接或复制整段内容，打开「夸克APP」即可获取。链接：https://pan.quark.cn/s/780eb2ede540"
-        extract_code: ""
       - provider: "uc"
-        label: "UC 网盘高速转存（永久免密）"
+        label: "UC 网盘高速转存（推荐 · 永久免密）"
         url: "https://drive.uc.cn/s/44f224b8c7924?public=1"
         command: "我用UC网盘给你分享了「04-AI与极客」本地开源AI合集，打开UC网盘即可高速转存：https://drive.uc.cn/s/44f224b8c7924?public=1"
+        extract_code: ""
+      - provider: "quark"
+        label: "夸克网盘高速转存（备用免密）"
+        url: "https://pan.quark.cn/s/780eb2ede540"
+        command: "我用夸克网盘给你分享了「04-AI与极客」，点击链接或复制整段内容，打开「夸克APP」即可获取。链接：https://pan.quark.cn/s/780eb2ede540"
         extract_code: ""
 
 # 单品专属链接（选填：后续针对单篇爆款软件单独建链接时填在这里，会优先覆盖分类总包）
@@ -96,9 +96,9 @@ tools: {}
 # ==============================================================================
 featured_ai_promo:
   enabled: true
-  badge: "PC端新用户专享 · 价值 28 元首月会员免费领"
-  title: "千问办公 PC 端：限时免费领首月会员（价值 28 元）"
-  description: "官方限时福利：支持长文档速读总结、Excel 表格自动分析与会议纪要生成。点击或手机扫码先领 28 元首月会员礼包，电脑端登录使用即可自动开通。"
+  badge: "年底办公福利 · PC端新用户免费领价值 28 元首月会员"
+  title: "千问办公 PC 端：年底写总结/整理表格神器，限时免费领首月会员（价值 28 元）"
+  description: "官方限时新客福利：支持年终总结 PPT 框架生成、长 PDF 合同速读、Excel 自动公式分析与会议纪要整理。点击或扫码先领 28 元首月会员礼包，电脑端登录即可免费体验！"
   cta_label: "立即免费领 28 元首月会员 →"
   url: "https://qwenwork.cn/campaign/new-user-gift?utm_campaign=newcomer28&utm_source=rentuibang&utm_content=28newcomer653"
 
