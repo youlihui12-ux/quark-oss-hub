@@ -577,6 +577,15 @@ a:hover {
   background: #b45309;
 }
 
+.btn-baidu {
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn-baidu:hover {
+  background: #1d4ed8;
+}
+
 .mirror-grid {
   display: flex;
   flex-direction: column;

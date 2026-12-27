@@ -6,20 +6,25 @@
 # 3. 后续如果你在任推邦也开通了迅雷网盘（长期 40% 会员分成），在 mirrors 下追加一项并 push 即可 20 秒全站生效。
 # ==============================================================================
 
-global_notice: "提示：12 月底推荐优先使用【UC 网盘高速免密通道】一键转存（不限速且支持手机/PC同步），如已使用夸克也可自由切换【夸克网盘】镜像，防 GitHub 国内访问超时。"
+global_notice: "提示：全站已接入【UC 网盘 + 百度网盘 + 夸克网盘】三网盘高速免密镜像，优先推荐 UC / 百度网盘一键转存（手机/PC 双端同步），防 GitHub 国内访问超时。"
 
-# 全站置底「装机必备总合集」CPS 会员分成转化位（UC 35% 会员分成 + 12.19–1.5 拉新涨价红利优先 + 夸克 30% 双通道）
+# 全站置底「装机必备总合集」CPS 会员分成转化位（UC 35% + 百度 20%/¥12拉新 + 夸克 30% 三通道）
 mega_bundle:
   enabled: true
-  badge: "装机必备 · 双网盘全站开源神器总合集"
-  title: "2026 全站开源免费神器 + 本地 AI 离线整合总包（Win / Mac 持续更新）"
-  description: "一次性保存全站 4 大分类开源无广告效率工具、离线 OCR、AI 无损放大、开源 Office、无损视频剪辑与中文图文教程，UC/夸克双网盘持续同步更新，转存一次永久省心。"
+  badge: "装机必备 · 三网盘全站开源神器与模板总合集"
+  title: "2026 全站开源免费神器 + 年终述职 PPT/Excel 整合总包（Win / Mac 持续更新）"
+  description: "一次性保存全站开源无广告效率工具、离线 OCR、AI 无损放大、可编辑年终述职 PPT 与自动公式 Excel 模板，UC / 百度 / 夸克三网盘持续同步更新。"
   mirrors:
     - provider: "uc"
       label: "UC 网盘高速转存全站总包（推荐 · 免密直达）"
       url: "https://drive.uc.cn/s/2f393a8822224?public=1"
       command: "我用UC网盘给你分享了「开源神器库合集」，打开UC浏览器/UC网盘即可一键高速转存：https://drive.uc.cn/s/2f393a8822224?public=1"
       extract_code: ""
+    - provider: "baidu"
+      label: "百度网盘高速转存：年终PPT+自动Excel+神器指南（推荐）"
+      url: "https://pan.baidu.com/s/1PrS72UzCqPZ4nKkLQf8Rdw?pwd=cruz"
+      command: "链接: https://pan.baidu.com/s/1PrS72UzCqPZ4nKkLQf8Rdw?pwd=cruz 提取码: cruz 复制这段内容后打开百度网盘手机App，操作更方便哦"
+      extract_code: "cruz"
     - provider: "quark"
       label: "夸克网盘高速转存全站总包（备用免密）"
       url: "https://pan.quark.cn/s/2df4abd6a190"
@@ -37,6 +42,11 @@ category_packs:
         url: "https://drive.uc.cn/s/8fa08d3baa3f4?public=1"
         command: "我用UC网盘给你分享了「01-效率办公」开源神器合集，打开UC网盘即可高速转存：https://drive.uc.cn/s/8fa08d3baa3f4?public=1"
         extract_code: ""
+      - provider: "baidu"
+        label: "百度网盘高速转存：年终PPT+自动Excel+效率清单（推荐）"
+        url: "https://pan.baidu.com/s/1PrS72UzCqPZ4nKkLQf8Rdw?pwd=cruz"
+        command: "链接: https://pan.baidu.com/s/1PrS72UzCqPZ4nKkLQf8Rdw?pwd=cruz 提取码: cruz 复制这段内容后打开百度网盘手机App，操作更方便哦"
+        extract_code: "cruz"
       - provider: "quark"
         label: "夸克网盘高速转存（备用免密）"
         url: "https://pan.quark.cn/s/9f66426d0313"
