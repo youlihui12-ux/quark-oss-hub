@@ -117,15 +117,15 @@ category_packs:
 tools: {}
 
 # ==============================================================================
-# 高单价 AI 工具推广位（千问办公：审核通过后把 H5 链接填进来，并将 enabled 改为 true，20 秒铺满全站！）
+# 头部重点推荐位（2026-12-28 19:25 已按任推邦站内信通知于 23:59 前下架暂停的千问办公，切换为百度网盘 AI+Excel 刚需合集）
 # ==============================================================================
 featured_ai_promo:
   enabled: true
-  badge: "年底办公福利 · PC端新用户免费领价值 28 元首月会员"
-  title: "千问办公 PC 端：年底写总结/整理表格神器，限时免费领首月会员（价值 28 元）"
-  description: "官方限时新客福利：支持年终总结 PPT 框架生成、长 PDF 合同速读、Excel 自动公式分析与会议纪要整理。点击或扫码先领 28 元首月会员礼包，电脑端登录即可免费体验！"
-  cta_label: "立即免费领 28 元首月会员 →"
-  url: "https://qwenwork.cn/campaign/new-user-gift?utm_campaign=newcomer28&utm_source=rentuibang&utm_content=28newcomer653"
+  badge: "2027 职场效率刚需 · 百度网盘永久直达"
+  title: "60 套职场 AI 提示词库 + Excel 报错速查表 + 36 款免费开源装机神器 + 2027 OKR 自动追踪表"
+  description: "零水印、纯离线可用！涵盖 DeepSeek/豆包办公提示词、100例高频 Excel 函数与 6 大报错 10 秒排错、36 款零广告开源软件清单与 OKR 自动红黄绿预警表。提取码 4q2q，手机/电脑端均可一键转存。"
+  cta_label: "百度网盘高速转存（提取码 4q2q）→"
+  url: "https://pan.baidu.com/s/1bgx5pcalo173BwVoQn4WPw?pwd=4q2q"
 
 # 页脚轻量化渠道合作（被动团队裂变：对副业/网盘拉新感兴趣的站长与技术访客）
 partner_invite:
