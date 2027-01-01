@@ -138,20 +138,33 @@
     </section>
     {% endif %}
 
-    <!-- 高单价 AI 工具推广位（千问办公审核通过并开启后自动全站生效） -->
+    <!-- 2027 职场与 AI 刚需推荐位（百度网盘 Pack 2 高转化） -->
     {% if featured_ai_promo.enabled %}
     <section class="ai-promo-card">
       <div class="ai-promo-text">
         <span class="mega-badge">{{ featured_ai_promo.badge }}</span>
         <h3>{{ featured_ai_promo.title }}</h3>
         <p>{{ featured_ai_promo.description }}</p>
-        <a class="btn btn-primary btn-sm" href="{{ featured_ai_promo.url }}" target="_blank" rel="noopener noreferrer nofollow">{{ featured_ai_promo.cta_label }}</a>
+        <a class="btn btn-baidu btn-sm" href="{{ featured_ai_promo.url }}" target="_blank" rel="noopener noreferrer nofollow">{{ featured_ai_promo.cta_label }}</a>
       </div>
       {% if featured_ai_promo.qr_uri %}
-      <img src="{{ featured_ai_promo.qr_uri }}" alt="扫码领取 AI 办公礼包" width="108" height="108" />
+      <img src="{{ featured_ai_promo.qr_uri }}" alt="扫码转存 2027 职场工具包" width="108" height="108" />
       {% endif %}
     </section>
     {% endif %}
+
+    <!-- 2027 考证刷题官方题库分流位（国考 / 四六级 / 驾考 / 一建） -->
+    <section class="mega-card" style="margin-top: 14px;">
+      <span class="mega-badge">🎓 2027 考证刷题刚需 · 百度网盘官方合作题库直达</span>
+      <h3>2027 国家公务员 / 英语四六级 / 驾考科一科四 / 一级建造师官方题库</h3>
+      <p>手机端与电脑端实时同步刷题，点击下方对应入口或复制口令打开百度网盘 App 即可免费直达：</p>
+      <div class="dl-actions">
+        <a class="btn btn-baidu btn-sm" href="https://pan.baidu.com/officialrsc/s/NyLIBPGOOD" target="_blank" rel="noopener noreferrer nofollow">国家公务员题库 →</a>
+        <a class="btn btn-baidu btn-sm" href="https://pan.baidu.com/officialrsc/s/hCeDsZsWLZ" target="_blank" rel="noopener noreferrer nofollow">英语四六级题库 →</a>
+        <a class="btn btn-baidu btn-sm" href="https://pan.baidu.com/officialrsc/s/FgqYDhLF" target="_blank" rel="noopener noreferrer nofollow">驾考科一科四题库 →</a>
+        <a class="btn btn-baidu btn-sm" href="https://pan.baidu.com/officialrsc/s/srgOqZGbFk" target="_blank" rel="noopener noreferrer nofollow">一级建造师题库 →</a>
+      </div>
+    </section>
 
     <!-- 微信公众号自动回复承接 -->
     {% if wechat.enabled %}
